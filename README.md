@@ -1,6 +1,6 @@
 # ArtCard.LA
 
-ArtCard.LA is a finished public archive of 1,372 postcards by 746 artists mailed across Los Angeles from 2009–2015. Submissions are closed. The site is maintained as a non-commercial record of Los Angeles mail art, live at [https://artcard.la](https://artcard.la) (formerly LA-Artist.com).
+ArtCard.LA is a finished public archive of 1,372 postcards by 746 artists mailed across Los Angeles from 2009–2015. Submissions are closed. The site is maintained as a non-commercial record of Los Angeles mail art, live at [https://artcard.la](https://artcard.la) (formerly LA-Artist).
 
 ## Build and deploy
 
