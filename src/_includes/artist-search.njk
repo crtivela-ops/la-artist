@@ -1,7 +1,7 @@
 {%- set searchId = searchId or "artist-search" -%}
-<section class="artist-search" data-artist-search{% if searchFilterList %} data-filter-list="true"{% endif %} data-prefix="{{ pathPrefix }}" data-index="{{ '/assets/artist-search.json' | url }}" aria-label="Search by artist name">
+<section class="artist-search" data-artist-search{% if searchFilterList %} data-filter-list="true"{% endif %} data-prefix="{{ pathPrefix }}" data-index="{{ '/assets/artist-search.json' | url }}" aria-label="Find an ArtCard — search">
   <form class="artist-search-form" action="{{ '/artists/' | url }}" method="get" role="search">
-    <label class="artist-search-cta" for="{{ searchId }}-q">Find your card — search by artist name.</label>
+    <label class="artist-search-cta" for="{{ searchId }}-q">Find an ArtCard — search</label>
     <div class="artist-search-field">
       <input
         id="{{ searchId }}-q"
