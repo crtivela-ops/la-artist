@@ -1,5 +1,5 @@
-// Artist-name typeahead. No libraries, no external services.
-// Index is generated at build time from the public archive.
+// Typeahead over the public archive: artist, neighborhood, and ZIP.
+// No libraries, no external services. Index is generated at build time.
 (function () {
   "use strict";
 
@@ -31,6 +31,29 @@
       .replace(/"/g, "&quot;");
   }
 
+  function hoodsOf(row) {
+    var list = [];
+    if (row.h) list.push(row.h);
+    if (row.hs && row.hs.length) list = list.concat(row.hs);
+    return list;
+  }
+
+  function zipsOf(row) {
+    var list = [];
+    if (row.z) list.push(String(row.z));
+    if (row.zs && row.zs.length) {
+      for (var i = 0; i < row.zs.length; i++) list.push(String(row.zs[i]));
+    }
+    return list;
+  }
+
+  function zipMatches(q, zip) {
+    var zf = fold(zip);
+    if (!q || !zf) return false;
+    if (/^\d+$/.test(q) && /^\d+$/.test(zf)) return zf === q || zf.startsWith(q);
+    return rank(q, zf) !== -1;
+  }
+
   var indexPromise = null;
   function loadIndex(url) {
     if (!indexPromise) {
@@ -42,6 +65,9 @@
         .then(function (rows) {
           return (rows || []).map(function (row) {
             row._k = fold(row.n);
+            row._hoods = hoodsOf(row);
+            row._zips = zipsOf(row);
+            row._hf = row._hoods.map(fold);
             return row;
           });
         });
@@ -61,10 +87,71 @@
     return -1;
   }
 
-  function meta(row) {
+  function better(a, b) {
+    if (a === -1) return b;
+    if (b === -1) return a;
+    return a < b ? a : b;
+  }
+
+  function fieldRank(q, row) {
+    var best = rank(q, row._k);
+    var i;
+    for (i = 0; i < (row._hf || []).length; i++) best = better(best, rank(q, row._hf[i]));
+    for (i = 0; i < (row._zips || []).length; i++) {
+      if (zipMatches(q, row._zips[i])) {
+        var zf = fold(row._zips[i]);
+        best = better(best, zf === q ? 0 : 1);
+      }
+    }
+    return best;
+  }
+
+  function rowRank(q, row) {
+    var best = fieldRank(q, row);
+    if (best !== -1) return best;
+    var tokens = q.split(" ").filter(Boolean);
+    if (tokens.length < 2) return -1;
+    var worst = 0;
+    for (var i = 0; i < tokens.length; i++) {
+      var r = fieldRank(tokens[i], row);
+      if (r === -1) return -1;
+      if (r > worst) worst = r;
+    }
+    return worst;
+  }
+
+  function meta(row, q) {
     var parts = [];
-    if (row.h) parts.push(row.h);
-    else if (row.z) parts.push("ZIP " + row.z);
+    var hoods = row._hoods || [];
+    var zips = row._zips || [];
+    var hoodShown = "";
+    var zipShown = "";
+    var i;
+    if (q) {
+      for (i = 0; i < hoods.length; i++) {
+        if (rank(q, fold(hoods[i])) !== -1) { hoodShown = hoods[i]; break; }
+      }
+      for (i = 0; i < zips.length; i++) {
+        if (zipMatches(q, zips[i])) { zipShown = zips[i]; break; }
+      }
+      if (!hoodShown && !zipShown) {
+        var tokens = q.split(" ").filter(Boolean);
+        for (i = 0; i < tokens.length && !hoodShown; i++) {
+          for (var h = 0; h < hoods.length; h++) {
+            if (rank(tokens[i], fold(hoods[h])) !== -1) { hoodShown = hoods[h]; break; }
+          }
+        }
+        for (i = 0; i < tokens.length && !zipShown; i++) {
+          for (var z = 0; z < zips.length; z++) {
+            if (zipMatches(tokens[i], zips[z])) { zipShown = zips[z]; break; }
+          }
+        }
+      }
+    }
+    if (!hoodShown && hoods[0]) hoodShown = hoods[0];
+    if (hoodShown) parts.push(hoodShown);
+    if (zipShown) parts.push("ZIP " + zipShown);
+    else if (!hoodShown && zips[0]) parts.push("ZIP " + zips[0]);
     if (row.d) parts.push(row.d);
     return parts.join(" · ");
   }
@@ -113,7 +200,7 @@
       input.setAttribute("aria-activedescendant", opts[i].id);
     }
 
-    function filterAz(query) {
+    function filterAz(query, rows) {
       if (!filterList) return;
       var q = fold(query);
       var groups = document.querySelectorAll("h2[id^='l-']");
@@ -125,7 +212,13 @@
         var shown = 0;
         ul.querySelectorAll("li").forEach(function (li) {
           var name = (li.getAttribute("data-artist") || (li.querySelector("a") && li.querySelector("a").textContent) || "").trim();
-          var ok = !q || rank(q, fold(name)) !== -1;
+          var nameKey = fold(name);
+          var ok = !q || rank(q, nameKey) !== -1;
+          if (!ok && rows && rows.length) {
+            ok = rows.some(function (row) {
+              return row._k === nameKey && rowRank(q, row) !== -1;
+            });
+          }
           li.hidden = !ok;
           if (ok) shown++;
         });
@@ -147,12 +240,12 @@
       if (!q) {
         close(true);
         if (empty) empty.hidden = true;
-        filterAz("");
+        filterAz("", rows);
         return;
       }
       matches = rows
         .map(function (row) {
-          return { row: row, r: rank(q, row._k) };
+          return { row: row, r: rowRank(q, row) };
         })
         .filter(function (x) { return x.r !== -1; })
         .sort(function (a, b) {
@@ -163,7 +256,7 @@
         })
         .map(function (x) { return x.row; });
 
-      filterAz(query);
+      filterAz(query, rows);
       list.innerHTML = "";
       active = -1;
       input.removeAttribute("aria-activedescendant");
@@ -183,7 +276,7 @@
         li.setAttribute("role", "option");
         li.setAttribute("aria-selected", "false");
         var href = withPrefix(prefix, "/art/" + row.s + "/");
-        var sub = meta(row);
+        var sub = meta(row, q);
         li.innerHTML =
           '<a href="' + href + '">' +
             '<img src="' + withPrefix(prefix, "/assets/art/" + row.i + "-400.webp") + '" width="72" height="48" alt="" loading="lazy" decoding="async">' +

@@ -25,12 +25,16 @@ export default function (eleventyConfig) {
     const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
     return JSON.stringify((art || []).map((a) => {
       const row = { n: a.artist, s: a.slug, i: a.id };
-      if (a.zips && a.zips[0]) row.z = a.zips[0];
+      const zips = (a.zips || []).map((z) => String(z)).filter(Boolean);
+      if (zips[0]) row.z = zips[0];
+      if (zips.length > 1) row.zs = zips.slice(1);
       if (a.date) {
         const [y, m] = a.date.split("-");
         row.d = `${months[+m - 1]} ${y}`;
       }
-      if (a.neighborhoods && a.neighborhoods[0] && a.neighborhoods[0].name) row.h = a.neighborhoods[0].name;
+      const hoods = (a.neighborhoods || []).map((h) => h && h.name).filter(Boolean);
+      if (hoods[0]) row.h = hoods[0];
+      if (hoods.length > 1) row.hs = hoods.slice(1);
       return row;
     }));
   });

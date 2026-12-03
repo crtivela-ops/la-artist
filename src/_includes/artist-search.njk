@@ -1,14 +1,14 @@
 {%- set searchId = searchId or "artist-search" -%}
-<section class="artist-search" data-artist-search{% if searchFilterList %} data-filter-list="true"{% endif %} data-prefix="{{ pathPrefix }}" data-index="{{ '/assets/artist-search.json' | url }}" aria-label="Find an ArtCard — search">
+<section class="artist-search" data-artist-search{% if searchFilterList %} data-filter-list="true"{% endif %} data-prefix="{{ pathPrefix }}" data-index="{{ '/assets/artist-search.json' | url }}" aria-label="Find an ArtCard">
   <form class="artist-search-form" action="{{ '/artists/' | url }}" method="get" role="search">
-    <label class="artist-search-cta" for="{{ searchId }}-q">Find an ArtCard — search</label>
+    <label class="artist-search-cta" for="{{ searchId }}-q">Find an ArtCard</label>
     <div class="artist-search-field">
       <input
         id="{{ searchId }}-q"
         class="artist-search-input"
         type="search"
         name="q"
-        placeholder="Artist name"
+        placeholder="Artist, neighborhood, or ZIP"
         autocomplete="off"
         autocorrect="off"
         autocapitalize="off"
@@ -22,7 +22,7 @@
       <button class="artist-search-submit" type="submit">Search</button>
     </div>
     <ul id="{{ searchId }}-results" class="artist-search-results" role="listbox" hidden></ul>
-    <p class="artist-search-empty" id="{{ searchId }}-empty" hidden>No ArtCards match that name.</p>
+    <p class="artist-search-empty" id="{{ searchId }}-empty" hidden>No ArtCards match.</p>
     <p class="artist-search-fallback">Or <a href="{{ '/artists/' | url }}">browse artists A–Z</a>.</p>
   </form>
   <script src="{{ '/assets/js/artist-search.js' | url }}" defer></script>
