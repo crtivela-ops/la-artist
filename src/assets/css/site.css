@@ -228,3 +228,24 @@ address.agent,.legal address{font-style:normal;background:#fff;border:1px solid 
   .artist-search-results{left:14px;right:14px}
   .artist-search-cta{font-size:1.08rem}
 }
+
+/* New-card notification signup (homepage, under search) */
+.home .artist-search{margin-bottom:12px}
+.notify-signup{margin:0 0 2.4rem}
+.notify-signup-form{display:none;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 14px;box-shadow:0 1px 2px #0001}
+.js .notify-signup-form{display:block}
+.notify-signup-cta{display:block;margin:0 0 8px;font-weight:700;font-size:1.15rem;line-height:1.3;letter-spacing:-.01em;cursor:pointer}
+.notify-signup-field{display:flex;gap:8px;align-items:stretch}
+.notify-signup-input{flex:1 1 auto;width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px}
+.notify-signup-input:focus,.notify-signup-input:focus-visible{outline:2px solid var(--orange);outline-offset:2px;border-color:var(--purple)}
+.notify-signup-submit{flex:none;font:inherit;font-weight:700;font-size:15px;color:#fff;background:var(--orange);border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
+.notify-signup-submit:hover{filter:brightness(1.05)}
+.notify-signup-submit:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.notify-signup-thanks{margin:0;font-size:15px;line-height:1.45;color:var(--ink)}
+.notify-signup-thanks[hidden],.notify-signup-fields[hidden]{display:none}
+.notify-signup-frame{position:absolute;width:0;height:0;border:0;overflow:hidden}
+.notify-signup-embed{display:block;width:100%;max-width:100%;height:480px;border:0;border-radius:var(--r);background:#fff}
+@media(max-width:599px){
+  .notify-signup-form{padding:14px 14px 12px}
+  .notify-signup-cta{font-size:1.08rem}
+}
