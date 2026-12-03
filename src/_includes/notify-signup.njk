@@ -1,0 +1,31 @@
+{%- set notifyId = notifyId or "notify-signup" -%}
+{%- set notifyAnchor = notifyAnchor or "signup" -%}
+{%- set notifyAction = "https://docs.google.com/forms/d/e/1FAIpQLScYsPJGYIG47mouLavtyI5bcI7kKb6Od_7aQ_3pKw4nQ6yF5Q/formResponse" -%}
+{%- set notifyForm = "https://docs.google.com/forms/d/e/1FAIpQLScYsPJGYIG47mouLavtyI5bcI7kKb6Od_7aQ_3pKw4nQ6yF5Q/viewform" -%}
+<section class="notify-signup" id="{{ notifyAnchor }}" aria-labelledby="{{ notifyId }}-lead">
+  <form class="notify-signup-form" action="{{ notifyAction }}" method="post" target="{{ notifyId }}-frame" data-notify-signup>
+    <label class="notify-signup-cta" id="{{ notifyId }}-lead" for="{{ notifyId }}-email">Monthly highlights from the archive</label>
+    <div class="notify-signup-fields" data-notify-signup-fields>
+      <div class="notify-signup-field">
+        <input
+          id="{{ notifyId }}-email"
+          class="notify-signup-input"
+          type="email"
+          name="entry.563149516"
+          required
+          autocomplete="email"
+          inputmode="email"
+          spellcheck="false"
+          placeholder="Email"
+          enterkeyhint="done">
+        <button class="notify-signup-submit" type="submit">Sign up</button>
+      </div>
+    </div>
+    <p class="notify-signup-thanks" data-notify-signup-thanks hidden>Thanks. You’re signed up.</p>
+  </form>
+  <iframe class="notify-signup-frame" name="{{ notifyId }}-frame" data-notify-signup-frame title="Signup result" tabindex="-1" aria-hidden="true"></iframe>
+  <noscript>
+    <p class="notify-signup-fallback">Monthly highlights from the archive. <a href="{{ notifyForm }}">Sign up</a></p>
+  </noscript>
+  <script src="{{ '/assets/js/notify-signup.js' | url }}" defer></script>
+</section>

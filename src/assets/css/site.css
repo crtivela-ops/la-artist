@@ -1,5 +1,5 @@
 :root{--blue:#1a9fd9;--purple:#a66fb5;--orange:#f26a35;--ink:#1d1b20;--muted:#6b6670;--bg:#faf8f5;--card:#fff;--line:#e7e2dc;--r:12px}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:6rem}
 body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 a{color:#7a3f8f}a:hover{color:var(--orange)}
 img{max-width:100%;height:auto;display:block}
@@ -229,4 +229,34 @@ address.agent,.legal address{font-style:normal;background:#fff;border:1px solid 
   .artist-search-results{left:14px;right:14px}
   .artist-search-cta{font-size:1.08rem}
 }
+
+/* Site-wide header envelope (838cea1 icon), links to the homepage signup bar. */
+.top-notify{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;margin:0;padding:0;flex:none;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;cursor:pointer;text-decoration:none;transition:color .15s,border-color .15s,background .15s}
+.top-notify svg{display:block;flex:none}
+.top-notify:hover{color:var(--purple);border-color:var(--purple);background:#f6eef8}
+.top-notify:focus-visible{outline:2px solid var(--orange);outline-offset:2px;color:var(--purple);border-color:var(--purple)}
+@media(max-width:599px){
+  .top-notify{width:40px;height:40px}
+}
+
+/* Homepage email signup, directly above “Where the cards came from.” Quieter than the search. */
+.notify-signup{margin:1.6rem 0 0;max-width:32rem;scroll-margin-top:6rem}
+.notify-signup-form{display:none}
+.js .notify-signup-form{display:block}
+.notify-signup-cta{display:block;margin:0 0 8px;font-weight:500;font-size:15px;line-height:1.4;color:var(--muted);cursor:pointer}
+.notify-signup-field{display:flex;gap:8px;align-items:stretch}
+.notify-signup-input{flex:1 1 auto;width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.notify-signup-input:focus,.notify-signup-input:focus-visible{outline:2px solid var(--orange);outline-offset:2px;border-color:var(--purple)}
+.notify-signup-submit{flex:none;font:inherit;font-weight:600;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.notify-signup-submit:hover{color:var(--purple);border-color:var(--purple)}
+.notify-signup-submit:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.notify-signup-thanks{margin:0;font-size:15px;line-height:1.45;color:var(--muted)}
+.notify-signup-thanks[hidden],.notify-signup-fields[hidden]{display:none}
+.notify-signup-frame{position:absolute;width:0;height:0;border:0;overflow:hidden}
+.notify-signup-fallback{margin:0;font-size:15px;line-height:1.4;color:var(--muted)}
+.home .mapwrap h2{margin-top:1.1em}
+
+/* Card pages: Find an ArtCard search below the card, before the footer. */
+.artpage .card-followup{margin:2.8rem 0 0;padding-top:2rem;border-top:1px solid var(--line)}
+.artpage .card-followup .artist-search{margin:0}
 

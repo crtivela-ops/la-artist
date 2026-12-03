@@ -56,6 +56,8 @@ eleventyComputed:
   <p class="cta"><a class="btn" href="{{ '/map/' | url }}">Explore the map</a> <a class="btn ghost" href="{{ '/zips/' | url }}">Browse by ZIP</a> <a class="btn ghost" href="{{ '/artists/' | url }}">Artists A–Z</a> <a class="btn ghost" href="{{ '/books/' | url }}">Books</a> <a class="btn ig" href="https://www.instagram.com/artcard.la/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>Instagram</a></p>
 </section>
 
+{% include "notify-signup.njk" %}
+
 <section class="mapwrap">
   <h2>Where the cards came from</h2>
   <div id="map" class="map" data-prefix="{{ pathPrefix }}" role="region" aria-label="Map of LA County ZIP codes shaded by number of ArtCards"></div>
