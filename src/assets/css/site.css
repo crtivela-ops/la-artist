@@ -239,22 +239,22 @@ address.agent,.legal address{font-style:normal;background:#fff;border:1px solid 
   .top-notify{width:40px;height:40px}
 }
 
-/* Homepage email signup, directly above “Where the cards came from.” Quieter than the search. */
-.notify-signup{margin:1.6rem 0 0;max-width:32rem;scroll-margin-top:6rem}
+/* Homepage email signup, directly above “Where the cards came from.” */
+.notify-signup{margin:2rem 0 0;padding:1.35rem 0 1.45rem;background:transparent;border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-margin-top:6rem}
 .notify-signup-form{display:none}
 .js .notify-signup-form{display:block}
-.notify-signup-cta{display:block;margin:0 0 8px;font-weight:500;font-size:15px;line-height:1.4;color:var(--muted);cursor:pointer}
-.notify-signup-field{display:flex;gap:8px;align-items:stretch}
-.notify-signup-input{flex:1 1 auto;width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.notify-signup-cta{display:block;margin:0 0 12px;font-weight:700;font-size:1.3rem;line-height:1.25;letter-spacing:-.01em;color:var(--ink)}
+.notify-signup-field{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;max-width:32rem}
+.notify-signup-input{flex:1 1 12rem;width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
 .notify-signup-input:focus,.notify-signup-input:focus-visible{outline:2px solid var(--orange);outline-offset:2px;border-color:var(--purple)}
-.notify-signup-submit{flex:none;font:inherit;font-weight:600;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
-.notify-signup-submit:hover{color:var(--purple);border-color:var(--purple)}
+.notify-signup-submit{flex:none;font:inherit;font-weight:700;font-size:15px;color:#fff;background:var(--orange);border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
+.notify-signup-submit:hover{color:#fff;filter:brightness(1.05)}
 .notify-signup-submit:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
-.notify-signup-thanks{margin:0;font-size:15px;line-height:1.45;color:var(--muted)}
+.notify-signup-thanks{margin:0;font-size:15px;line-height:1.45;color:var(--ink)}
 .notify-signup-thanks[hidden],.notify-signup-fields[hidden]{display:none}
 .notify-signup-frame{position:absolute;width:0;height:0;border:0;overflow:hidden}
-.notify-signup-fallback{margin:0;font-size:15px;line-height:1.4;color:var(--muted)}
-.home .mapwrap h2{margin-top:1.1em}
+.notify-signup-fallback{margin:0;font-size:1.3rem;font-weight:700;line-height:1.25;color:var(--ink)}
+.home .mapwrap h2{margin-top:1.35em}
 
 /* Card pages: Find an ArtCard search below the card, before the footer. */
 .artpage .card-followup{margin:2.8rem 0 0;padding-top:2rem;border-top:1px solid var(--line)}

@@ -4,9 +4,10 @@
 {%- set notifyForm = "https://docs.google.com/forms/d/e/1FAIpQLScYsPJGYIG47mouLavtyI5bcI7kKb6Od_7aQ_3pKw4nQ6yF5Q/viewform" -%}
 <section class="notify-signup" id="{{ notifyAnchor }}" aria-labelledby="{{ notifyId }}-lead">
   <form class="notify-signup-form" action="{{ notifyAction }}" method="post" target="{{ notifyId }}-frame" data-notify-signup>
-    <label class="notify-signup-cta" id="{{ notifyId }}-lead" for="{{ notifyId }}-email">Monthly highlights from the archive</label>
+    <h2 class="notify-signup-cta" id="{{ notifyId }}-lead">Monthly highlights from the archive</h2>
     <div class="notify-signup-fields" data-notify-signup-fields>
       <div class="notify-signup-field">
+        <label class="sr" for="{{ notifyId }}-email">Email</label>
         <input
           id="{{ notifyId }}-email"
           class="notify-signup-input"
