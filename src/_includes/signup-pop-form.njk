@@ -1,0 +1,24 @@
+{%- set notifyId = notifyId or "signup-pop" -%}
+{%- set notifyAction = "https://docs.google.com/forms/d/e/1FAIpQLScYsPJGYIG47mouLavtyI5bcI7kKb6Od_7aQ_3pKw4nQ6yF5Q/formResponse" -%}
+<form class="top-notify-form" action="{{ notifyAction }}" method="post" target="{{ notifyId }}-frame" data-signup-pop-form>
+  <p class="top-notify-lead" id="{{ notifyId }}-lead">Monthly highlights from the archive</p>
+  <div class="top-notify-fields" data-signup-pop-fields>
+    <div class="top-notify-field">
+      <label class="top-notify-label" for="{{ notifyId }}-email">Email</label>
+      <input
+        id="{{ notifyId }}-email"
+        class="top-notify-input"
+        type="email"
+        name="entry.563149516"
+        required
+        autocomplete="email"
+        inputmode="email"
+        spellcheck="false"
+        placeholder="Email"
+        enterkeyhint="done">
+      <button class="top-notify-submit" type="submit">Sign up</button>
+    </div>
+  </div>
+  <p class="top-notify-thanks" data-signup-pop-thanks hidden>Thanks. You’re signed up.</p>
+</form>
+<iframe class="top-notify-frame" name="{{ notifyId }}-frame" title="Signup result" tabindex="-1" aria-hidden="true"></iframe>
