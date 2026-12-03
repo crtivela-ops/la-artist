@@ -21,6 +21,19 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("niceDate", (d) => { const [y, m, dd] = d.split("-"); return `${months[+m - 1]} ${+dd}, ${y}`; });
   eleventyConfig.addFilter("plural", (n, one, many) => `${n} ${n === 1 ? one : (many || one + "s")}`);
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
+  eleventyConfig.addFilter("artistSearchIndex", (art) => {
+    const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    return JSON.stringify((art || []).map((a) => {
+      const row = { n: a.artist, s: a.slug, i: a.id };
+      if (a.zips && a.zips[0]) row.z = a.zips[0];
+      if (a.date) {
+        const [y, m] = a.date.split("-");
+        row.d = `${months[+m - 1]} ${y}`;
+      }
+      if (a.neighborhoods && a.neighborhoods[0] && a.neighborhoods[0].name) row.h = a.neighborhoods[0].name;
+      return row;
+    }));
+  });
   eleventyConfig.addFilter("take", (arr, n) => arr.slice(0, n));
   eleventyConfig.addFilter("otherCard", (art, currentId) => {
     const others = (art || []).filter((c) => c.id !== currentId);
