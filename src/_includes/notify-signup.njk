@@ -1,30 +1,33 @@
 {%- set notifyId = notifyId or "notify-signup" -%}
 {%- set notifyAction = "https://docs.google.com/forms/d/e/1FAIpQLScYsPJGYIG47mouLavtyI5bcI7kKb6Od_7aQ_3pKw4nQ6yF5Q/formResponse" -%}
-{%- set notifyEmbed = "https://docs.google.com/forms/d/e/1FAIpQLScYsPJGYIG47mouLavtyI5bcI7kKb6Od_7aQ_3pKw4nQ6yF5Q/viewform?embedded=true" -%}
-<section class="notify-signup" aria-label="New card notifications">
-  <form class="notify-signup-form" action="{{ notifyAction }}" method="post" target="{{ notifyId }}-frame" data-notify-signup>
-    <label class="notify-signup-cta" for="{{ notifyId }}-email">Get notified when new cards go live.</label>
-    <div class="notify-signup-fields" data-notify-signup-fields>
-      <div class="notify-signup-field">
-        <input
-          id="{{ notifyId }}-email"
-          class="notify-signup-input"
-          type="email"
-          name="entry.563149516"
-          required
-          autocomplete="email"
-          inputmode="email"
-          spellcheck="false"
-          placeholder="Email"
-          enterkeyhint="done">
-        <button class="notify-signup-submit" type="submit">Notify me</button>
+{%- set notifyForm = "https://docs.google.com/forms/d/e/1FAIpQLScYsPJGYIG47mouLavtyI5bcI7kKb6Od_7aQ_3pKw4nQ6yF5Q/viewform" -%}
+<div class="top-notify" data-notify-signup>
+  <a class="top-notify-btn" data-notify-signup-trigger href="{{ notifyForm }}" aria-label="Get notified when new cards go live." title="Get notified when new cards go live." aria-expanded="false" aria-controls="{{ notifyId }}-pop" aria-haspopup="dialog">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg>
+  </a>
+  <div class="top-notify-pop" id="{{ notifyId }}-pop" data-notify-signup-pop role="dialog" aria-labelledby="{{ notifyId }}-lead" hidden>
+    <form class="top-notify-form" action="{{ notifyAction }}" method="post" target="{{ notifyId }}-frame" data-notify-signup-form>
+      <p class="top-notify-lead" id="{{ notifyId }}-lead">Get notified when new cards go live.</p>
+      <div class="top-notify-fields" data-notify-signup-fields>
+        <div class="top-notify-field">
+          <label class="top-notify-label" for="{{ notifyId }}-email">Email</label>
+          <input
+            id="{{ notifyId }}-email"
+            class="top-notify-input"
+            type="email"
+            name="entry.563149516"
+            required
+            autocomplete="email"
+            inputmode="email"
+            spellcheck="false"
+            placeholder="Email"
+            enterkeyhint="done">
+          <button class="top-notify-submit" type="submit">Notify me</button>
+        </div>
       </div>
-    </div>
-    <p class="notify-signup-thanks" data-notify-signup-thanks hidden>Thanks. You’re signed up for new-card notifications.</p>
-  </form>
-  <iframe class="notify-signup-frame" name="{{ notifyId }}-frame" data-notify-signup-frame title="Signup result" tabindex="-1" aria-hidden="true"></iframe>
-  <noscript>
-    <iframe class="notify-signup-embed" src="{{ notifyEmbed }}" title="Get notified when new cards go live." width="100%" height="480" frameborder="0">Loading…</iframe>
-  </noscript>
+      <p class="top-notify-thanks" data-notify-signup-thanks hidden>Thanks. You’re signed up for new-card notifications.</p>
+    </form>
+    <iframe class="top-notify-frame" name="{{ notifyId }}-frame" title="Signup result" tabindex="-1" aria-hidden="true"></iframe>
+  </div>
   <script src="{{ '/assets/js/notify-signup.js' | url }}" defer></script>
-</section>
+</div>

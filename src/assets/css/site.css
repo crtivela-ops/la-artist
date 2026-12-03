@@ -18,6 +18,30 @@ img{max-width:100%;height:auto;display:block}
   .top-ig{width:40px;height:40px;padding:0;justify-content:center}
   .top-ig-label{display:none}
 }
+
+/* Homepage header notify icon (next to Instagram). Set notifyInHeader to show site-wide. */
+.top-notify{position:relative;flex:none}
+.top-notify-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;margin:0;padding:0;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;cursor:pointer;text-decoration:none;transition:color .15s,border-color .15s,background .15s}
+.top-notify-btn svg{display:block;flex:none}
+.top-notify-btn:hover,.top-notify-btn[aria-expanded="true"]{color:var(--purple);border-color:var(--purple);background:#f6eef8}
+.top-notify-btn:focus-visible{outline:2px solid var(--orange);outline-offset:2px;color:var(--purple);border-color:var(--purple)}
+.top-notify-pop{position:absolute;top:calc(100% + 8px);left:0;z-index:1002;width:min(22rem,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 10px 24px #0000001a;padding:12px}
+.top-notify-pop[hidden]{display:none}
+.top-notify-lead{margin:0 0 8px;font-weight:600;font-size:14px;line-height:1.35;color:var(--ink)}
+.top-notify-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.top-notify-field{display:flex;gap:8px;align-items:stretch}
+.top-notify-input{flex:1 1 auto;width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+.top-notify-input:focus,.top-notify-input:focus-visible{outline:2px solid var(--orange);outline-offset:2px;border-color:var(--purple)}
+.top-notify-submit{flex:none;font:inherit;font-weight:700;font-size:14px;color:#fff;background:var(--orange);border:0;border-radius:999px;padding:8px 12px;cursor:pointer}
+.top-notify-submit:hover{filter:brightness(1.05)}
+.top-notify-submit:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.top-notify-thanks{margin:0;font-size:14px;line-height:1.45;color:var(--ink)}
+.top-notify-thanks[hidden],.top-notify-fields[hidden]{display:none}
+.top-notify-frame{position:absolute;width:0;height:0;border:0;overflow:hidden}
+@media(max-width:599px){
+  .top-notify-btn{width:40px;height:40px}
+  .top-notify-pop{position:fixed;left:16px;right:16px;width:auto}
+}
 .logo img,.wordmark img{width:min(240px,62vw);height:auto;margin:0;display:block}
 .wordmark{display:block;text-align:left;text-decoration:none;line-height:0}
 .formerly{margin:2px 0 0;text-align:left;color:var(--muted);font-size:12px}
@@ -229,23 +253,3 @@ address.agent,.legal address{font-style:normal;background:#fff;border:1px solid 
   .artist-search-cta{font-size:1.08rem}
 }
 
-/* New-card notification signup (homepage, under search) */
-.home .artist-search{margin-bottom:12px}
-.notify-signup{margin:0 0 2.4rem}
-.notify-signup-form{display:none;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 14px;box-shadow:0 1px 2px #0001}
-.js .notify-signup-form{display:block}
-.notify-signup-cta{display:block;margin:0 0 8px;font-weight:700;font-size:1.15rem;line-height:1.3;letter-spacing:-.01em;cursor:pointer}
-.notify-signup-field{display:flex;gap:8px;align-items:stretch}
-.notify-signup-input{flex:1 1 auto;width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px}
-.notify-signup-input:focus,.notify-signup-input:focus-visible{outline:2px solid var(--orange);outline-offset:2px;border-color:var(--purple)}
-.notify-signup-submit{flex:none;font:inherit;font-weight:700;font-size:15px;color:#fff;background:var(--orange);border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
-.notify-signup-submit:hover{filter:brightness(1.05)}
-.notify-signup-submit:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
-.notify-signup-thanks{margin:0;font-size:15px;line-height:1.45;color:var(--ink)}
-.notify-signup-thanks[hidden],.notify-signup-fields[hidden]{display:none}
-.notify-signup-frame{position:absolute;width:0;height:0;border:0;overflow:hidden}
-.notify-signup-embed{display:block;width:100%;max-width:100%;height:480px;border:0;border-radius:var(--r);background:#fff}
-@media(max-width:599px){
-  .notify-signup-form{padding:14px 14px 12px}
-  .notify-signup-cta{font-size:1.08rem}
-}
