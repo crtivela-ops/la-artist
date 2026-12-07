@@ -150,7 +150,7 @@ address.agent,.legal address{font-style:normal;background:#fff;border:1px solid 
   .hero-stage{width:fit-content;max-width:100%;margin:0 auto}
   .hero-slide img{width:auto;max-width:100%;height:min(calc(100vh - 260px),560px);aspect-ratio:auto}
 }
-.hero-ctrl{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 1px 4px #0003;cursor:pointer;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;z-index:2}
+.hero-ctrl{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 1px 4px #0003;cursor:pointer;font-size:26.4px;line-height:1;display:flex;align-items:center;justify-content:center;z-index:2}
 .hero-ctrl[hidden]{display:none}
 .hero-ctrl:hover{background:var(--purple);color:#fff}
 .hero-ctrl:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
@@ -163,7 +163,7 @@ address.agent,.legal address{font-style:normal;background:#fff;border:1px solid 
 .hero-dots button.is-active{background:var(--purple)}
 .hero-dots button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 @media(max-width:600px){
-  .hero-ctrl{width:34px;height:34px;font-size:18px}
+  .hero-ctrl{width:40.8px;height:40.8px;font-size:21.6px}
   .hero-prev{left:6px}.hero-next{right:6px}
 }
 
