@@ -227,7 +227,7 @@ function slimHero(a) {
 
 // Homepage mosaic: a fixed, deterministic selection from the curated hero pool.
 // LA cards only, one card per artist, spread evenly through the pool in pool order.
-const MOSAIC_TILES = 72;
+const MOSAIC_TILES = 120; // extras let the layout script drop leftovers and still end on a full row
 function buildMosaic(pool) {
   const seen = new Set();
   const candidates = [];

@@ -141,7 +141,7 @@ address.agent,.legal address{font-style:normal;background:#fff;border:1px solid 
 /* Homepage mosaic: justified rows of archive cards, each card shown whole */
 .mosaic-hero{margin:0 0 2.4rem}
 .mosaic-kicker{margin:0 0 8px 2px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.mosaic{--mh:84px;--mg:5px;display:flex;flex-wrap:wrap;gap:var(--mg);list-style:none;margin:0;padding:0}
+.mosaic{--mh:71px;--mg:5px;display:flex;flex-wrap:wrap;gap:var(--mg);list-style:none;margin:0;padding:0}
 .mosaic::after{content:"";flex-grow:999999;flex-basis:0}
 .mosaic-item{flex-grow:calc(var(--ar) * 100);flex-basis:calc(var(--ar) * var(--mh));min-width:0;position:relative}
 .mosaic-tile{display:block;position:relative;border-radius:3px;background:#efebe6;box-shadow:0 0 0 1px #0000000d;transition:transform .22s ease,box-shadow .22s ease}
@@ -156,9 +156,14 @@ address.agent,.legal address{font-style:normal;background:#fff;border:1px solid 
   .mosaic-tile{transition:none}
   .mosaic-tile:hover{transform:none}
 }
-@media(max-width:899px){.mosaic{--mh:80px;--mg:4px}}
-@media(max-width:599px){.mosaic{--mh:74px;--mg:4px}}
-@media(max-width:379px){.mosaic{--mh:70px;--mg:3px}}
+@media(max-width:899px){.mosaic{--mh:68px;--mg:4px}}
+@media(max-width:599px){.mosaic{--mh:63px;--mg:4px}}
+@media(max-width:379px){.mosaic{--mh:60px;--mg:3px}}
+/* Scripted layout: explicit pixel sizes per row, leftover cards hidden */
+.mosaic.is-laid-out .mosaic-item{flex:none}
+.mosaic.is-laid-out .mosaic-item[hidden]{display:none}
+.mosaic.is-laid-out .mosaic-tile,.mosaic.is-laid-out .mosaic-tile img{height:100%}
+.mosaic.is-laid-out::after{display:none}
 
 /* Neighborhood Standouts — single column, generous space */
 .standouts{max-width:760px;margin:0 auto 3rem}
