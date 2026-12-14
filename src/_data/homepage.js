@@ -225,4 +225,32 @@ function slimHero(a) {
   };
 }
 
-export default { hero, classics, standouts, heroPool: heroPoolFull.map(slimHero) };
+// Homepage mosaic: a fixed, deterministic selection from the curated hero pool.
+// LA cards only, one card per artist, spread evenly through the pool in pool order.
+const MOSAIC_TILES = 72;
+function buildMosaic(pool) {
+  const seen = new Set();
+  const candidates = [];
+  for (const a of pool) {
+    if (a.section !== "la") continue;
+    if (seen.has(a.artistSlug)) continue;
+    seen.add(a.artistSlug);
+    candidates.push(a);
+  }
+  const n = Math.min(MOSAIC_TILES, candidates.length);
+  const picked = [];
+  for (let i = 0; i < n; i++) {
+    picked.push(candidates[Math.floor((i * candidates.length) / n)]);
+  }
+  return picked.map((a) => ({
+    id: a.id,
+    slug: a.slug,
+    artist: a.artist,
+    tw: a.tw,
+    th: a.th,
+    zips: a.zips || [],
+  }));
+}
+const mosaic = buildMosaic(heroPoolFull);
+
+export default { hero, classics, standouts, heroPool: heroPoolFull.map(slimHero), mosaic };

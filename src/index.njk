@@ -6,44 +6,21 @@ eleventyComputed:
   title: "Los Angeles mail art, one postcard at a time"
   description: "ArtCard.LA is a finished public archive of 1,372 postcards by 746 artists mailed across Los Angeles from 2009–2015. Submissions are closed. Organized by ZIP code and neighborhood. Formerly LA-Artist."
 ---
-<section class="hero" data-hero data-prefix="{{ pathPrefix }}" aria-roledescription="carousel" aria-label="Featured ArtCards" tabindex="0">
-  <p class="hero-kicker">Featured Card</p>
-  <div class="hero-stage">
-    {% for a in homepage.hero %}
-    <a class="hero-slide{% if loop.first %} is-active{% endif %}" data-hero-slide href="{{ ('/art/' + a.slug + '/') | url }}"{% if not loop.first %} hidden{% endif %} aria-hidden="{{ 'false' if loop.first else 'true' }}">
-      <img
-        src="{{ ('/assets/art/' + a.id + '.webp') | url }}"
-        srcset="{{ ('/assets/art/' + a.id + '-400.webp') | url }} 400w, {{ ('/assets/art/' + a.id + '.webp') | url }} {{ a.w }}w"
-        sizes="(max-width: 1200px) calc(100vw - 32px), 1168px"
-        width="{{ a.w }}" height="{{ a.h }}"
-        alt="ArtCard by {{ a.artist }}"
-        data-hero-id="{{ a.id }}"
-        {% if loop.first %}fetchpriority="high" decoding="async"{% else %}loading="lazy" decoding="async"{% endif %}>
-    </a>
-    {% endfor %}
-    <button class="hero-ctrl hero-prev" type="button" data-hero-prev aria-label="Previous ArtCard" hidden>‹</button>
-    <button class="hero-ctrl hero-next" type="button" data-hero-next aria-label="Next ArtCard" hidden>›</button>
-  </div>
-  <div class="hero-bar">
-    {%- for a in homepage.hero %}
-    <p class="hero-cap"{% if not loop.first %} hidden{% endif %} data-hero-cap data-hero-slide-cap>
-      <a href="{{ ('/art/' + a.slug + '/') | url }}">ArtCard by {{ a.artist }}</a>
-      {%- if a.neighborhoods and a.neighborhoods[0] and a.neighborhoods[0].slug != 'japan' -%}
-        <i> · <a href="{{ ('/neighborhood/' + a.neighborhoods[0].slug + '/') | url }}">{{ a.neighborhoods[0].name }}</a></i>
-      {%- elif a.zips[0] -%}
-        <i> · ZIP {{ a.zips | join(', ') }}</i>
-      {%- endif %}
-    </p>
+<section class="mosaic-hero" aria-labelledby="mosaic-h">
+  <h2 class="mosaic-kicker" id="mosaic-h">From the archive</h2>
+  <ul class="mosaic" data-pagefind-ignore>
+    {%- for a in homepage.mosaic %}
+    <li class="mosaic-item" style="--ar:{{ (a.tw / a.th) | round(4) }}">
+      <a class="mosaic-tile" href="{{ ('/art/' + a.slug + '/') | url }}">
+        <img src="{{ ('/assets/art/' + a.id + '-400.webp') | url }}"
+          width="{{ a.tw }}" height="{{ a.th }}"
+          alt="ArtCard by {{ a.artist }}{% if a.zips[0] %}, ZIP {{ a.zips[0] }}{% endif %}"
+          {% if loop.index <= 12 %}{% if loop.first %}fetchpriority="high" {% endif %}{% else %}loading="lazy" {% endif %}decoding="async">
+      </a>
+    </li>
     {%- endfor %}
-    <div class="hero-dots" role="tablist" aria-label="Choose a featured ArtCard">
-      {% for a in homepage.hero %}
-      <button type="button" data-hero-dot role="tab" aria-label="ArtCard by {{ a.artist }}"{% if loop.first %} class="is-active" aria-current="true"{% endif %}></button>
-      {% endfor %}
-    </div>
-  </div>
-  <script type="application/json" data-hero-pool>{{ homepage.heroPool | dump | safe }}</script>
+  </ul>
 </section>
-<script src="{{ '/assets/js/hero.js' | url }}"></script>
 
 {% include "artist-search.njk" %}
 

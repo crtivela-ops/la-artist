@@ -138,34 +138,27 @@ address.agent,.legal address{font-style:normal;background:#fff;border:1px solid 
 .share-status{font-size:13px;color:var(--muted);min-height:1em}
 .share-field{flex:1 1 100%;font:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 8px}.share-field[hidden]{display:none}
 
-/* Homepage hero slideshow */
-.hero{margin:0 0 2.4rem}
-.hero-kicker{margin:0 0 8px 2px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.hero-stage{position:relative;background:#fff;border-radius:var(--r);box-shadow:0 4px 18px #00000014;overflow:hidden}
-.hero-slide{display:none;color:inherit;text-decoration:none}
-.hero-slide.is-active{display:block}
-.hero-slide img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;background:#efebe6;border-radius:0}
-@media(min-width:700px){
-  /* Keep caption + dots on screen; size the frame to the card so it isn't letterboxed */
-  .hero-stage{width:fit-content;max-width:100%;margin:0 auto}
-  .hero-slide img{width:auto;max-width:100%;height:min(calc(100vh - 260px),560px);aspect-ratio:auto}
+/* Homepage mosaic: justified rows of archive cards, each card shown whole */
+.mosaic-hero{margin:0 0 2.4rem}
+.mosaic-kicker{margin:0 0 8px 2px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mosaic{--mh:84px;--mg:5px;display:flex;flex-wrap:wrap;gap:var(--mg);list-style:none;margin:0;padding:0}
+.mosaic::after{content:"";flex-grow:999999;flex-basis:0}
+.mosaic-item{flex-grow:calc(var(--ar) * 100);flex-basis:calc(var(--ar) * var(--mh));min-width:0;position:relative}
+.mosaic-tile{display:block;position:relative;border-radius:3px;background:#efebe6;box-shadow:0 0 0 1px #0000000d;transition:transform .22s ease,box-shadow .22s ease}
+.mosaic-tile img{width:100%;height:auto;aspect-ratio:var(--ar);object-fit:cover;border-radius:3px}
+@media(hover:hover){
+  .mosaic-item:hover{z-index:3}
+  .mosaic-tile:hover{transform:scale(1.05);box-shadow:0 6px 18px #0000002e,0 0 0 1px #00000014}
 }
-.hero-ctrl{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 1px 4px #0003;cursor:pointer;font-size:24.2px;line-height:1;display:flex;align-items:center;justify-content:center;z-index:2}
-.hero-ctrl[hidden]{display:none}
-.hero-ctrl:hover{background:var(--purple);color:#fff}
-.hero-ctrl:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
-.hero-prev{left:10px}.hero-next{right:10px}
-.hero-bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin:10px 2px 0}
-.hero-cap{margin:0;font-size:1.05rem}.hero-cap a{color:inherit;text-decoration:none;font-weight:700}.hero-cap a:hover{color:var(--orange)}
-.hero-cap i{font-style:normal;font-weight:400;color:var(--muted);font-size:.95rem}
-.hero-dots{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.hero-dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:var(--line);cursor:pointer}
-.hero-dots button.is-active{background:var(--purple)}
-.hero-dots button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
-@media(max-width:600px){
-  .hero-ctrl{width:40.8px;height:40.8px;font-size:21.6px}
-  .hero-prev{left:6px}.hero-next{right:6px}
+.mosaic-item:focus-within{z-index:3}
+.mosaic-tile:focus-visible{outline:2px solid var(--orange);outline-offset:2px;box-shadow:0 6px 18px #0000002e}
+@media(prefers-reduced-motion:reduce){
+  .mosaic-tile{transition:none}
+  .mosaic-tile:hover{transform:none}
 }
+@media(max-width:899px){.mosaic{--mh:80px;--mg:4px}}
+@media(max-width:599px){.mosaic{--mh:74px;--mg:4px}}
+@media(max-width:379px){.mosaic{--mh:70px;--mg:3px}}
 
 /* Neighborhood Standouts — single column, generous space */
 .standouts{max-width:760px;margin:0 auto 3rem}
@@ -200,7 +193,7 @@ address.agent,.legal address{font-style:normal;background:#fff;border:1px solid 
 .home-covers img{width:100%;height:auto;display:block}
 
 /* Artist-name search (homepage under carousel, Artists A–Z) */
-.home .hero{margin-bottom:0}
+.home .mosaic-hero{margin-bottom:0}
 .artist-search{margin:16px 0 2.4rem}
 .artists-page .artist-search{margin:0 0 1.4rem}
 .artist-search-form{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 14px;box-shadow:0 1px 2px #0001}
