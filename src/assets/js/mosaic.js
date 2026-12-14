@@ -1,23 +1,43 @@
 // Homepage mosaic: justified rows that fill the full width, dropping the leftover
-// cards that would make a short last row. Without JS the CSS flex layout is used.
+// cards that would make a short last row. The default (no JS, or any failure) is the
+// plain CSS flex layout showing every card.
 (function () {
   "use strict";
   var list = document.querySelector("[data-mosaic]");
   if (!list) return;
   var items = [].slice.call(list.querySelectorAll(".mosaic-item"));
-  var ars = items.map(function (li) {
-    var v = parseFloat(li.style.getPropertyValue("--ar"));
-    return v > 0 ? v : 1.5;
-  });
   var n = items.length;
-  var scheduled = false;
+  if (!n) return;
+
+  // Aspect ratios come from the width/height attributes (never naturalWidth,
+  // which is 0 for lazy images that haven't loaded yet).
+  var ars = items.map(function (li) {
+    var img = li.querySelector("img");
+    var w = img ? parseFloat(img.getAttribute("width")) : 0;
+    var h = img ? parseFloat(img.getAttribute("height")) : 0;
+    var v = w > 0 && h > 0 ? w / h : parseFloat(li.style.getPropertyValue("--ar"));
+    return v > 0.2 && v < 5 ? v : 1.5;
+  });
+
+  var lastW = -1;
+  var MAX_STRETCH = 1.45; // a row may be at most this much taller than the target height
 
   function settings() {
-    var w = window.innerWidth;
+    var w = window.innerWidth || document.documentElement.clientWidth || 0;
     if (w <= 379) return { target: 60, gap: 3 };
     if (w <= 599) return { target: 63, gap: 4 };
     if (w <= 899) return { target: 68, gap: 4 };
     return { target: 71, gap: 5 };
+  }
+
+  // Fail open: plain CSS layout, every card visible.
+  function showAll() {
+    list.classList.remove("is-laid-out");
+    for (var i = 0; i < n; i++) {
+      items[i].hidden = false;
+      items[i].style.width = "";
+      items[i].style.height = "";
+    }
   }
 
   // Split the first k cards (in order) into rows the way flex-wrap would.
@@ -37,85 +57,82 @@
     return rows;
   }
 
-  function deviation(rows, W, t, g) {
-    // Worst row-height difference from the target, ignoring nothing.
-    var worst = 0;
-    for (var r = 0; r < rows.length; r++) {
-      var s = 0;
-      for (var j = 0; j < rows[r].length; j++) s += ars[rows[r][j]];
-      var h = (W - g * (rows[r].length - 1)) / s;
-      worst = Math.max(worst, Math.abs(h / t - 1));
+  function rowHeight(row, W, g) {
+    var s = 0;
+    for (var j = 0; j < row.length; j++) s += ars[row[j]];
+    return (W - g * (row.length - 1)) / s;
+  }
+
+  function compute(W) {
+    var st = settings(), t = st.target, g = st.gap;
+    // Largest prefix whose last row is genuinely full (the next card would not fit)
+    // and whose rows all stay close to the target height.
+    for (var k = n; k >= 1; k--) {
+      var rows = greedy(k, W, t, g);
+      var last = rows[rows.length - 1];
+      var nat = g * (last.length - 1);
+      for (var j = 0; j < last.length; j++) nat += ars[last[j]] * t;
+      var full = k < n ? nat + g + ars[k] * t > W + 0.5 : nat >= W - 0.5;
+      if (!full) continue;
+      var ok = true;
+      for (var r = 0; r < rows.length; r++) {
+        if (rowHeight(rows[r], W, g) > t * MAX_STRETCH) { ok = false; break; }
+      }
+      if (!ok) continue;
+      return { k: k, rows: rows, gap: g };
     }
-    return worst;
+    return null;
+  }
+
+  function apply(pick, W) {
+    var g = pick.gap;
+    list.classList.add("is-laid-out");
+    list.style.setProperty("--mg", g + "px");
+    for (var i = 0; i < n; i++) items[i].hidden = i >= pick.k;
+    for (var r = 0; r < pick.rows.length; r++) {
+      var row = pick.rows[r], s = 0;
+      for (var q = 0; q < row.length; q++) s += ars[row[q]];
+      var avail = W - g * (row.length - 1);
+      var hpx = Math.round((avail / s) * 100) / 100;
+      // Integer pixel widths that add up exactly to the row width.
+      var acc = 0, usedW = 0;
+      for (var q2 = 0; q2 < row.length; q2++) {
+        acc += (ars[row[q2]] / s) * avail;
+        var wpx = Math.round(acc) - usedW;
+        usedW += wpx;
+        items[row[q2]].style.width = wpx + "px";
+        items[row[q2]].style.height = hpx + "px";
+      }
+    }
   }
 
   function layout() {
-    scheduled = false;
-    var W = list.clientWidth;
-    if (!W) return;
-    var st = settings(), t = st.target, g = st.gap;
-    // Largest prefix whose greedy rows are all full, preferring even row heights.
-    var best = null, fallback = null;
-    for (var k = n; k >= 1; k--) {
-      var rows = greedy(k, W, t, g);
-      var used = 0;
-      for (var r = 0; r < rows.length; r++) used += rows[r].length;
-      // greedy uses all k cards; the last row is "full" only if it wrapped naturally,
-      // i.e. it holds enough width. Check: last row's natural width >= W.
-      var last = rows[rows.length - 1], nat = g * (last.length - 1);
-      for (var j = 0; j < last.length; j++) nat += ars[last[j]] * t;
-      // The last row counts as full if the next card would not have fitted on it
-      // (or, at the end of the list, if it already spans the width).
-      var full;
-      if (k < n) {
-        full = nat + g + ars[k] * t > W + 0.5;
-      } else {
-        full = nat >= W - 0.5;
-      }
-      if (!full) continue;
-      var d = deviation(rows, W, t, g);
-      if (!fallback || d < fallback.d) fallback = { k: k, rows: rows, d: d };
-      if (d <= 0.3) { best = { k: k, rows: rows, d: d }; break; }
-    }
-    var pick = best || fallback;
-    if (!pick) return;
-    list.classList.add("is-laid-out");
-    list.style.setProperty("--mg", g + "px");
-    for (var i = 0; i < n; i++) {
-      items[i].hidden = i >= pick.k;
-    }
-    for (var r2 = 0; r2 < pick.rows.length; r2++) {
-      var row = pick.rows[r2], s = 0;
-      for (var q = 0; q < row.length; q++) s += ars[row[q]];
-      var h = (W - g * (row.length - 1)) / s;
-      // Integer pixel widths that add up exactly to W.
-      var widths = [], acc = 0, usedW = 0;
-      var avail = W - g * (row.length - 1);
-      for (var q2 = 0; q2 < row.length; q2++) {
-        acc += ars[row[q2]] / s * avail;
-        var wpx = Math.round(acc) - usedW;
-        widths.push(wpx);
-        usedW += wpx;
-      }
-      var hpx = Math.round(h * 100) / 100;
-      for (var q3 = 0; q3 < row.length; q3++) {
-        items[row[q3]].style.width = widths[q3] + "px";
-        items[row[q3]].style.height = hpx + "px";
-      }
+    try {
+      var W = list.clientWidth;
+      if (!isFinite(W) || W < 200 || W > 4000) { lastW = -1; showAll(); return; }
+      lastW = W;
+      var pick = compute(W);
+      // Nothing sensible, or fewer than 2 rows: leave the plain layout showing everything.
+      if (!pick || pick.rows.length < 2 || pick.k < n * 0.5) { showAll(); return; }
+      apply(pick, W);
+    } catch (e) {
+      showAll();
     }
   }
 
-  function schedule() {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(layout);
+  // Re-run only when the container WIDTH changes. Height-only changes (the iOS
+  // address bar showing or hiding) and our own height edits are ignored.
+  function onSize() {
+    var W = list.clientWidth;
+    if (W !== lastW) layout();
   }
 
   layout();
   if (window.ResizeObserver) {
-    new ResizeObserver(schedule).observe(list);
+    new ResizeObserver(onSize).observe(list);
   } else {
-    window.addEventListener("resize", schedule);
+    window.addEventListener("resize", onSize);
   }
-  window.addEventListener("load", schedule);
+  window.addEventListener("orientationchange", function () { setTimeout(onSize, 150); });
+  window.addEventListener("load", onSize);
 })();
