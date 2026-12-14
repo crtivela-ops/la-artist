@@ -15,7 +15,7 @@ eleventyComputed:
         <img src="{{ ('/assets/art/' + a.id + '-400.webp') | url }}"
           width="{{ a.tw }}" height="{{ a.th }}"
           alt="ArtCard by {{ a.artist }}{% if a.zips[0] %}, ZIP {{ a.zips[0] }}{% endif %}"
-          {% if loop.index <= 12 %}{% if loop.first %}fetchpriority="high" {% endif %}{% else %}loading="lazy" {% endif %}decoding="async">
+          loading="lazy" decoding="async">
       </a>
     </li>
     {%- endfor %}

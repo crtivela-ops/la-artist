@@ -21,17 +21,27 @@
 
   var lastW = -1;
   var MAX_STRETCH = 1.45; // a row may be at most this much taller than the target height
+  // Visible-row caps: 6 rows on phones (up to 699px wide), 7 rows from 700px up (tablets, desktop).
+  var MOBILE_MAX = 699;
+
+  function viewportWidth() {
+    return window.innerWidth || document.documentElement.clientWidth || 0;
+  }
 
   function settings() {
-    var w = window.innerWidth || document.documentElement.clientWidth || 0;
+    var w = viewportWidth();
     if (w <= 379) return { target: 60, gap: 3 };
     if (w <= 599) return { target: 63, gap: 4 };
     if (w <= 899) return { target: 68, gap: 4 };
     return { target: 71, gap: 5 };
   }
 
-  // Fail open: plain CSS layout, every card visible.
+  // Fail open: plain CSS layout, every card visible (and loadable).
   function showAll() {
+    for (var q = 0; q < n; q++) {
+      var im = items[q].querySelector("img");
+      if (im && !im.getAttribute("src") && im.getAttribute("data-src")) im.setAttribute("src", im.getAttribute("data-src"));
+    }
     list.classList.remove("is-laid-out");
     for (var i = 0; i < n; i++) {
       items[i].hidden = false;
@@ -89,6 +99,7 @@
     list.classList.add("is-laid-out");
     list.style.setProperty("--mg", g + "px");
     for (var i = 0; i < n; i++) items[i].hidden = i >= pick.k;
+    tuneLoading(pick.k);
     for (var r = 0; r < pick.rows.length; r++) {
       var row = pick.rows[r], s = 0;
       for (var q = 0; q < row.length; q++) s += ars[row[q]];
@@ -114,19 +125,73 @@
       var pick = compute(W);
       // Nothing sensible, or fewer than 2 rows: leave the plain layout showing everything.
       if (!pick || pick.rows.length < 2 || pick.k < n * 0.5) { showAll(); return; }
+      // Cap visible rows, keeping whole rows so the last visible row stays full.
+      var maxRows = viewportWidth() <= MOBILE_MAX ? 6 : 7;
+      if (pick.rows.length > maxRows) {
+        var rows = pick.rows.slice(0, maxRows), k = 0;
+        for (var r = 0; r < rows.length; r++) k += rows[r].length;
+        pick = { k: k, rows: rows, gap: pick.gap };
+      }
       apply(pick, W);
     } catch (e) {
       showAll();
     }
   }
 
-  // Re-run only when the container WIDTH changes. Height-only changes (the iOS
+  // Random order on every page load: Fisher-Yates over all tiles. Whole <li>
+  // elements move, so each image keeps its own link and alt text. Runs once,
+  // before the first layout, so resizes and the address bar never reshuffle.
+  function shuffle() {
+    for (var i = n - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var ti = items[i]; items[i] = items[j]; items[j] = ti;
+      var ta = ars[i]; ars[i] = ars[j]; ars[j] = ta;
+    }
+    var frag = document.createDocumentFragment();
+    for (var k = 0; k < n; k++) frag.appendChild(items[k]);
+    list.appendChild(frag);
+  }
+
+  // Loading hints follow the tiles that are actually visible after the shuffle:
+  // the first visible tile gets high priority, the first visible row loads
+  // eagerly, other visible tiles lazy, and hidden tiles never load.
+  var EAGER_FIRST = 12;
+  function tuneLoading(visibleCount) {
+    for (var i = 0; i < n; i++) {
+      var img = items[i].querySelector("img");
+      if (!img) continue;
+      var src = img.getAttribute("src") || img.getAttribute("data-src");
+      if (i < visibleCount) {
+        if (src && !img.getAttribute("src")) img.setAttribute("src", src);
+        if (i === 0) img.setAttribute("fetchpriority", "high"); else img.removeAttribute("fetchpriority");
+        if (i < EAGER_FIRST) img.removeAttribute("loading"); else img.setAttribute("loading", "lazy");
+      } else {
+        img.removeAttribute("fetchpriority");
+        img.setAttribute("loading", "lazy");
+        if (img.getAttribute("src") && !(img.complete && img.naturalWidth > 0)) {
+          img.setAttribute("data-src", img.getAttribute("src"));
+          img.removeAttribute("src");
+        } else if (img.getAttribute("src")) {
+          img.setAttribute("data-src", img.getAttribute("src"));
+        }
+      }
+    }
+  }
+
+  var lastVW = viewportWidth();
+
+  // Re-run only when the container WIDTH changes (or the viewport width crosses
+  // the phone/desktop breakpoint, which changes the row cap). Height-only changes (the iOS
   // address bar showing or hiding) and our own height edits are ignored.
   function onSize() {
     var W = list.clientWidth;
-    if (W !== lastW) layout();
+    var vw = viewportWidth();
+    var crossed = (vw <= MOBILE_MAX) !== (lastVW <= MOBILE_MAX);
+    lastVW = vw;
+    if (W !== lastW || crossed) layout();
   }
 
+  try { shuffle(); } catch (e) { /* keep the HTML order */ }
   layout();
   if (window.ResizeObserver) {
     new ResizeObserver(onSize).observe(list);
