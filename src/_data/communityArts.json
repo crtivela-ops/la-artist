@@ -1,0 +1,558 @@
+[
+  {
+    "id": "bresee",
+    "name": "Bresee Foundation",
+    "hood": "Rampart Village",
+    "forms": [
+      "visual",
+      "multi"
+    ],
+    "primary": "visual",
+    "detail": "Visual arts",
+    "desc": "Nonprofit with visual arts in its middle-school electives.",
+    "tags": [
+      "Youth",
+      "Families",
+      "After-school",
+      "Visual arts"
+    ],
+    "url": "https://www.bresee.org/",
+    "ll": [
+      34.0625,
+      -118.28
+    ]
+  },
+  {
+    "id": "colorcompton",
+    "name": "Color Compton",
+    "hood": "Compton",
+    "forms": [
+      "photo"
+    ],
+    "primary": "photo",
+    "desc": "Arts and history nonprofit with youth art workshops.",
+    "tags": [
+      "Arts & history",
+      "Youth",
+      "Storytelling",
+      "Community workshops"
+    ],
+    "url": "https://www.colorcompton.org/",
+    "ll": [
+      33.8958,
+      -118.2201
+    ]
+  },
+  {
+    "id": "shg",
+    "name": "Self Help Graphics & Art",
+    "hood": "Boyle Heights",
+    "forms": [
+      "visual"
+    ],
+    "primary": "visual",
+    "detail": "Printmaking",
+    "desc": "Printmaking and art center for Chicana/o and Latinx artists.",
+    "tags": [
+      "Printmaking",
+      "Chicana/o & Latinx art",
+      "Exhibitions",
+      "Youth programs"
+    ],
+    "url": "https://www.selfhelpgraphics.com/",
+    "ll": [
+      34.0339,
+      -118.21
+    ]
+  },
+  {
+    "id": "plaza",
+    "name": "Plaza de la Raza",
+    "hood": "Lincoln Heights",
+    "forms": [
+      "dance",
+      "theater"
+    ],
+    "primary": "dance",
+    "detail": "Folklórico",
+    "desc": "Eastside arts school: visual art, dance, music, theatre.",
+    "tags": [
+      "Arts education",
+      "Folklórico",
+      "Dance",
+      "Theatre",
+      "Music"
+    ],
+    "url": "https://www.plazadelaraza.org/",
+    "ll": [
+      34.073,
+      -118.205
+    ]
+  },
+  {
+    "id": "watts",
+    "name": "Watts Towers Arts Center",
+    "hood": "Watts",
+    "forms": [
+      "visual"
+    ],
+    "primary": "visual",
+    "desc": "Arts center campus, home of the Watts Towers.",
+    "tags": [
+      "Arts center",
+      "Exhibitions",
+      "Watts Towers",
+      "Tours"
+    ],
+    "url": "https://www.wattstowers.org/",
+    "ll": [
+      33.9388,
+      -118.2413
+    ]
+  },
+  {
+    "id": "paintedbrain",
+    "name": "The Painted Brain",
+    "hood": "Koreatown",
+    "forms": [
+      "visual"
+    ],
+    "primary": "visual",
+    "detail": "Writing",
+    "desc": "Peer-run nonprofit with arts and writing programs.",
+    "tags": [
+      "Peer-run",
+      "Arts programming",
+      "Creative writing",
+      "Community center"
+    ],
+    "url": "https://www.paintedbrain.org/",
+    "ll": [
+      34.0578,
+      -118.309
+    ]
+  },
+  {
+    "id": "juice",
+    "name": "J.U.i.C.E.",
+    "hood": "MacArthur Park",
+    "forms": [
+      "dance"
+    ],
+    "primary": "dance",
+    "detail": "Breaking",
+    "desc": "Hip-hop arts: breaking, mural art, DJ’ing, emceeing.",
+    "tags": [
+      "Hip-hop",
+      "Breaking",
+      "Peer-led",
+      "Youth"
+    ],
+    "url": "https://juicehiphop.org/",
+    "ll": [
+      34.0555,
+      -118.273
+    ]
+  },
+  {
+    "id": "freearts",
+    "name": "Free Arts LA",
+    "hood": "Citywide",
+    "forms": [
+      "multi"
+    ],
+    "primary": "multi",
+    "desc": "Art workshops for children facing trauma in LA.",
+    "tags": [
+      "Youth",
+      "Art workshops",
+      "Citywide"
+    ],
+    "url": "https://www.freearts.org/",
+    "ll": [
+      34.08,
+      -118.23
+    ],
+    "ring": "Citywide"
+  },
+  {
+    "id": "artpractice",
+    "name": "Art + Practice",
+    "hood": "Leimert Park",
+    "forms": [
+      "visual"
+    ],
+    "primary": "visual",
+    "desc": "Free, museum-curated contemporary art in Leimert Park.",
+    "tags": [
+      "Contemporary art",
+      "Exhibitions",
+      "Free admission",
+      "Foster youth"
+    ],
+    "url": "https://www.artandpractice.org/",
+    "ll": [
+      34.0075,
+      -118.3308
+    ]
+  },
+  {
+    "id": "octavia",
+    "name": "Octavia Lab at Central Library",
+    "hood": "Downtown",
+    "forms": [
+      "photo",
+      "multi"
+    ],
+    "primary": "photo",
+    "detail": "Makerspace",
+    "desc": "Free makerspace and photo studio named for Octavia Butler.",
+    "tags": [
+      "Library",
+      "Makerspace",
+      "Photography studio",
+      "Free"
+    ],
+    "url": "https://www.lapl.org/octavia-lab",
+    "ll": [
+      34.0505,
+      -118.2551
+    ]
+  },
+  {
+    "id": "kml",
+    "name": "Koreatown Media Lab at Pio Pico Branch",
+    "hood": "Koreatown",
+    "forms": [
+      "photo",
+      "multi"
+    ],
+    "primary": "multi",
+    "detail": "Media",
+    "desc": "Library media lab with large-format poster printing.",
+    "tags": [
+      "Library",
+      "Media lab",
+      "Large-format printing",
+      "Makerspace"
+    ],
+    "url": "https://www.lapl.org/koreatown-media-lab",
+    "ll": [
+      34.063,
+      -118.3
+    ]
+  },
+  {
+    "id": "benfranklin",
+    "name": "Benjamin Franklin Branch Library",
+    "hood": "Boyle Heights",
+    "forms": [
+      "visual"
+    ],
+    "primary": "visual",
+    "desc": "Boyle Heights branch, closed for renovation until 2027.",
+    "tags": [
+      "Library",
+      "Zine collection"
+    ],
+    "url": "https://www.lapl.org/branches/benjamin-franklin",
+    "ll": [
+      34.044,
+      -118.215
+    ]
+  },
+  {
+    "id": "eaglerock",
+    "name": "Eagle Rock Branch Library",
+    "hood": "Eagle Rock",
+    "forms": [
+      "multi"
+    ],
+    "primary": "multi",
+    "detail": "Writing",
+    "desc": "Branch library with a monthly writers’ group.",
+    "tags": [
+      "Library",
+      "Writing group"
+    ],
+    "url": "https://www.lapl.org/branches/eagle-rock",
+    "ll": [
+      34.1395,
+      -118.2115
+    ]
+  },
+  {
+    "id": "arroyoseco",
+    "name": "Arroyo Seco Regional Branch Library",
+    "hood": "Highland Park",
+    "forms": [
+      "visual"
+    ],
+    "primary": "visual",
+    "desc": "Highland Park branch that has hosted mural art.",
+    "tags": [
+      "Library"
+    ],
+    "url": "https://www.lapl.org/branches/arroyo-seco",
+    "ll": [
+      34.111,
+      -118.193
+    ]
+  },
+  {
+    "id": "venicearts",
+    "name": "Venice Arts",
+    "hood": "Venice",
+    "forms": [
+      "photo",
+      "multi"
+    ],
+    "primary": "photo",
+    "detail": "Film",
+    "desc": "Photo, film, animation for ages 10–18.",
+    "tags": [
+      "Youth",
+      "Photography",
+      "Filmmaking",
+      "Animation",
+      "Illustration"
+    ],
+    "url": "https://www.venicearts.org/",
+    "ll": [
+      33.9905,
+      -118.465
+    ]
+  },
+  {
+    "id": "emmanuel",
+    "name": "Emmanuel Arts at Emmanuel Reformed Church",
+    "hood": "Paramount",
+    "forms": [
+      "visual",
+      "music",
+      "dance",
+      "theater",
+      "multi"
+    ],
+    "primary": "multi",
+    "desc": "Free church classes in art, dance, theater and music.",
+    "tags": [
+      "Faith-based",
+      "Free",
+      "Youth",
+      "Seasonal"
+    ],
+    "url": "https://www.erc.la/eaclasses",
+    "ll": [
+      33.8895,
+      -118.16
+    ]
+  },
+  {
+    "id": "angelica",
+    "name": "Angelica Center for Arts and Music",
+    "hood": "Pico-Union",
+    "forms": [
+      "music",
+      "dance",
+      "theater",
+      "multi"
+    ],
+    "primary": "music",
+    "desc": "Tuition-free classes in 30+ arts disciplines.",
+    "tags": [
+      "Faith-based",
+      "Tuition-free",
+      "Youth",
+      "Music",
+      "Dance",
+      "Theatre"
+    ],
+    "url": "https://www.acamcenter.org/",
+    "ll": [
+      34.042,
+      -118.287
+    ]
+  },
+  {
+    "id": "studio526",
+    "name": "Studio 526 / Hollywood Church",
+    "hood": "Skid Row",
+    "forms": [
+      "visual"
+    ],
+    "primary": "visual",
+    "desc": "Free Skid Row art studio for unhoused people.",
+    "tags": [
+      "Faith-based",
+      "Free",
+      "Art studio",
+      "Gallery partnership"
+    ],
+    "url": "https://thepeopleconcern.org/arts-program/",
+    "ll": [
+      34.044,
+      -118.24
+    ]
+  },
+  {
+    "id": "hollywoodchurch",
+    "name": "Hollywood Church Community Art Galleries",
+    "hood": "Hollywood",
+    "forms": [
+      "visual"
+    ],
+    "primary": "visual",
+    "desc": "Hosted a gallery with Studio 526 artists.",
+    "tags": [
+      "Faith-based",
+      "Exhibitions",
+      "Gallery partnership"
+    ],
+    "url": "https://scc.adventist.org/stories/hollywood-church-partners-with-studio-526-to-host-we-are-the-light-art-gallery/",
+    "ll": [
+      34.1016,
+      -118.3267
+    ]
+  },
+  {
+    "id": "lalgbt",
+    "name": "LA LGBT Center Cultural Arts",
+    "hood": "Hollywood",
+    "forms": [
+      "visual",
+      "theater",
+      "multi"
+    ],
+    "primary": "theater",
+    "desc": "Theater, film, galleries, residencies, youth programs.",
+    "tags": [
+      "Queer-led / LGBTQ+",
+      "Galleries",
+      "Theater",
+      "Film",
+      "Youth"
+    ],
+    "url": "https://lalgbtcenter.org/about/locations/the-advocate-gochis-galleries/",
+    "ll": [
+      34.0925,
+      -118.327
+    ]
+  },
+  {
+    "id": "reachla",
+    "name": "REACH LA",
+    "hood": "Countywide",
+    "forms": [
+      "multi",
+      "theater"
+    ],
+    "primary": "multi",
+    "detail": "Performance",
+    "desc": "Supports emerging performers and visual artists.",
+    "tags": [
+      "Queer-led / LGBTQ+",
+      "Performance",
+      "Visual arts",
+      "Countywide"
+    ],
+    "url": "https://www.reachla.info/",
+    "ll": [
+      34.02,
+      -118.44
+    ],
+    "ring": "Countywide"
+  },
+  {
+    "id": "ebp",
+    "name": "LA County Every Body Plays",
+    "hood": "Countywide",
+    "forms": [
+      "visual",
+      "multi"
+    ],
+    "primary": "multi",
+    "desc": "Free summer program, ages 7–17, at county parks.",
+    "tags": [
+      "Rec & Parks",
+      "Seasonal",
+      "Youth",
+      "Free"
+    ],
+    "url": "https://parks.lacounty.gov/everybody-plays-summer-adventures/",
+    "ll": [
+      34.005,
+      -118.15
+    ],
+    "ring": "Countywide"
+  },
+  {
+    "id": "lacma",
+    "name": "LACMA Communities Create LA",
+    "hood": "South LA (multiple sites)",
+    "forms": [
+      "visual"
+    ],
+    "primary": "visual",
+    "desc": "Free family art workshops at South LA sites.",
+    "tags": [
+      "Rec & Parks",
+      "Seasonal",
+      "Family",
+      "Free"
+    ],
+    "url": "https://www.lacma.org/education/community-programs",
+    "ll": [
+      33.925,
+      -118.33
+    ],
+    "ring": "Multiple sites"
+  },
+  {
+    "id": "armory",
+    "name": "Armory Center for the Arts, Community Pathways",
+    "hood": "Pasadena",
+    "forms": [
+      "visual"
+    ],
+    "primary": "visual",
+    "desc": "Free teaching-artist workshops, incl. in parks.",
+    "tags": [
+      "Rec & Parks",
+      "Seasonal",
+      "Free",
+      "Teaching artists"
+    ],
+    "url": "https://www.armoryarts.org/",
+    "ll": [
+      34.1478,
+      -118.1445
+    ]
+  },
+  {
+    "id": "cap",
+    "name": "CalArts Community Arts Partnership (CAP)",
+    "hood": "Countywide (varies)",
+    "forms": [
+      "multi",
+      "music",
+      "visual",
+      "dance",
+      "theater"
+    ],
+    "primary": "multi",
+    "desc": "Free youth arts programs taught by CalArts students.",
+    "tags": [
+      "Education",
+      "Youth",
+      "Free",
+      "Countywide"
+    ],
+    "url": "https://calarts.edu/cap",
+    "ll": [
+      33.965,
+      -118.41
+    ],
+    "ring": "Countywide"
+  }
+]

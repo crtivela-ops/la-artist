@@ -18,6 +18,7 @@
 <meta name="description" content="{{ metaDesc | e }}">
 {%- if robots %}<meta name="robots" content="{{ robots | e }}">{% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | url }}?v=20261210a">
+{%- if leaflet or pageType == "home" %}<link rel="stylesheet" href="{{ '/assets/css/community-arts.css' | url }}?v=20261216a">{% endif %}
 <link rel="canonical" href="{{ siteUrl }}{{ page.url | url }}">
 <meta property="og:site_name" content="ArtCard.LA">
 <meta property="og:title" content="{{ metaTitle | e }}">
@@ -97,6 +98,7 @@
           <li><a href="{{ '/neighborhoods/' | url }}">Neighborhoods</a></li>
           <li><a href="{{ '/search/' | url }}">Search</a></li>
           <li><a href="{{ '/books/' | url }}">Books</a></li>
+          <li><a href="{{ '/community-arts/' | url }}">Community Arts</a></li>
         </ul>
       </li>
     </ul>

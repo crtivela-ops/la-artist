@@ -1,0 +1,82 @@
+/* ── Community arts directory (/community-arts/) and homepage community map ── */
+.cad-living{background:#f6f3f0;border-bottom:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.5}
+.cad-living p{max-width:1200px;margin:0 auto;padding:7px 16px}
+.cad-living a{font-weight:500}
+.cad-intro{max-width:760px;margin:0 0 24px}
+.cad-eyebrow{margin:0 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cad-intro h1{margin:0 0 .3em}
+.cad-intro p{margin:0;font-size:1.05rem;color:#3d3940}
+.cad-layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+.cad-list-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 10px}
+.cad-label{margin:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;display:block}
+.cad-count{font-size:13px;color:var(--muted)}
+.cad-filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.cad-chip{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;line-height:1.2}
+.cad-chip i{width:9px;height:9px;border-radius:50%;background:var(--chip,transparent);display:inline-block}
+.cad-chip:hover{border-color:var(--purple)}
+.cad-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cad-chip:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.cad-orgs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.cad-org{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 14px 20px;transition:border-color .15s,box-shadow .15s;scroll-margin-top:16px}
+.cad-org::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--pin);opacity:.85}
+.cad-org[hidden]{display:none}
+.cad-org.is-active{border-color:var(--pin);box-shadow:0 0 0 1px var(--pin),0 6px 20px #00000012}
+.cad-org:focus-within{border-color:var(--purple)}
+.cad-meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:0 0 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cad-meta .cad-dot{width:4px;height:4px;border-radius:50%;background:#cfc7bf}
+.cad-org h3{margin:0 0 6px;font-size:1.15rem;line-height:1.3;display:block}
+.cad-org h3 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.cad-org h3 button:hover{color:var(--orange)}
+.cad-org h3 button:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:2px}
+.cad-desc{margin:0 0 10px;font-size:15px;color:#3d3940}
+.cad-tags{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:5px}
+.cad-tags li{font-size:12px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.cad-tags li.sched{border-style:dashed;color:var(--ink)}
+.cad-tags li.kind{background:#f3eef5;border-color:#e3d6e8;color:#5e3a6b}
+.cad-link{font-size:14px;font-weight:600;text-decoration:none}
+.cad-link:hover{text-decoration:underline}
+.cad-empty{margin:0;padding:28px 20px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #d8d1c9;border-radius:var(--r);font-size:15px}
+.cad-empty[hidden]{display:none}
+.cad-map-col{position:sticky;top:calc(var(--cad-top, 120px))}
+.cad-map-head{margin:0 0 10px;min-height:20px;display:flex;align-items:baseline}
+.cad-map-wrap{position:relative}
+.cad-map{height:min(74vh,720px);min-height:460px;border-radius:var(--r);border:1px solid var(--line);background:#efeeec;z-index:1}
+.cad-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:650;overflow:visible}
+.cad-links path{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 4;opacity:.55}
+.cad-map .leaflet-tile-pane img.leaflet-tile,.cad-map .leaflet-tile-pane{filter:grayscale(1) brightness(1.04) contrast(.8)}
+.cad-map .leaflet-tile-pane{opacity:.8}
+.cad-map.leaflet-container{font:inherit}
+.pin{background:none;border:0}
+.pin-dot{display:block;width:18px;height:18px;border-radius:50%;background:var(--pin);border:2.5px solid #fff;box-shadow:0 1px 4px #0004;transition:transform .15s,box-shadow .15s}
+.pin.is-active{z-index:1000!important}
+.pin.is-active .pin-dot{transform:scale(1.55);box-shadow:0 0 0 4px #fff,0 0 0 6px var(--pin),0 2px 8px #0004}
+.pin-city{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:2px dashed var(--pin);background:#fffffff2;position:relative;transition:transform .15s,box-shadow .15s}
+.pin-city b{display:block;width:12px;height:12px;border-radius:50%;background:var(--pin);border:2px solid #fff}
+.pin.is-active .pin-city{transform:scale(1.35);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--pin)}
+.pin-city-label{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted);white-space:nowrap;background:#ffffffcc;padding:0 4px;border-radius:3px}
+.leaflet-tooltip.org-tip{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px #0000001a;color:var(--ink);font-size:13px;padding:6px 9px}
+.leaflet-tooltip.org-tip b{display:block}
+.leaflet-tooltip.org-tip span{color:var(--muted);font-size:12px}
+.leaflet-tooltip.org-tip::before{display:none}
+.cad-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 4px;font-size:13px;color:var(--muted)}
+.cad-legend span{display:inline-flex;align-items:center;gap:6px}
+.cad-legend i{width:12px;height:12px;border-radius:50%;background:var(--pin);border:2px solid #fff;box-shadow:0 0 0 1px #0002;display:inline-block}
+.cad-legend i.ring{background:#fff;border:2px dashed var(--pin);box-shadow:none}
+.cad-legend span.is-empty{opacity:.55}
+.cad-note{color:var(--muted);font-size:12px;margin:4px 0 0}
+.cad-fallback{padding:24px;color:var(--muted)}
+@media(max-width:899px){
+  .cad-layout{display:flex;flex-direction:column;gap:22px}
+  .cad-map-col{position:static;order:-1;width:100%}
+  .cad-list-col{width:100%}
+  .cad-map{height:52vh;min-height:320px}
+}
+@media(prefers-reduced-motion:reduce){.pin-dot,.pin-city,.cad-org{transition:none}}
+
+/* Homepage: community organizations map at the very bottom */
+.home-community{margin:2.4rem 0 0;padding-top:2rem;border-top:1px solid var(--line)}
+.home-community-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin:0 0 12px}
+.home-community h2{margin:0;font-size:1.15rem;font-weight:600;color:var(--ink)}
+.home-community-link{font-size:14px;font-weight:600;text-decoration:none}
+.home-community-map{height:min(60vh,520px);min-height:340px}
+@media(max-width:599px){.home-community-map{height:60vh;min-height:320px}}

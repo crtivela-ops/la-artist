@@ -1,0 +1,50 @@
+---
+layout: base.njk
+title: Community arts directory
+bodyClass: cadpage
+permalink: /community-arts/
+leaflet: true
+description: "A living directory of community-based art organizations in Los Angeles, with a map and filters by art form."
+---
+<link rel="stylesheet" href="{{ '/assets/vendor/leaflet/leaflet.css' | url }}">
+<div class="cad-living" role="note"><p>This is a living directory. To add an organization or request a removal, email <a href="mailto:{{ site.contactEmail }}">{{ site.contactEmail }}</a></p></div>
+
+<div class="cad-intro">
+  <p class="cad-eyebrow">Community directory</p>
+  <h1>Community-based art organizations in Los Angeles</h1>
+  <p>{{ communityArts | length }} organizations across Los Angeles. Filter by art form, or hover over a listing or a pin to see where each one is.</p>
+</div>
+
+<div class="cad-layout">
+  <section class="cad-list-col" aria-labelledby="cad-dir-h">
+    <div class="cad-list-head">
+      <h2 class="cad-label" id="cad-dir-h">Directory</h2>
+      <span class="cad-count" id="cad-count" aria-live="polite"></span>
+    </div>
+    <div class="cad-filters" role="group" aria-label="Filter by art form" id="cad-filters"></div>
+    <ul class="cad-orgs" id="cad-orgs"></ul>
+    <noscript>
+      <ul class="cad-orgs">
+      {%- for o in communityArts %}
+        <li class="cad-org"><p class="cad-meta"><span>{{ o.hood }}</span></p><h3>{{ o.name }}</h3><p class="cad-desc">{{ o.desc }}</p>{% if o.url %}<a class="cad-link" href="{{ o.url }}" rel="noopener">Website ↗</a>{% endif %}</li>
+      {%- endfor %}
+      </ul>
+    </noscript>
+    <p class="cad-empty" id="cad-empty" hidden>No organizations listed yet — suggest one at <a href="mailto:{{ site.contactEmail }}">{{ site.contactEmail }}</a></p>
+  </section>
+
+  <section class="cad-map-col" aria-labelledby="cad-map-h">
+    <div class="cad-map-head"><h2 class="cad-label" id="cad-map-h">Map</h2></div>
+    <div class="cad-map-wrap">
+      <div id="cad-map" class="cad-map" role="region" aria-label="Map of community art organizations in Los Angeles"></div>
+      <svg id="cad-links" class="cad-links" aria-hidden="true"></svg>
+    </div>
+    <div class="cad-legend" id="cad-legend" aria-label="Map legend"></div>
+    <p class="cad-note">Pins show approximate neighborhood locations. Dashed rings mark citywide, countywide or multi-site programs that are not tied to one neighborhood.</p>
+    <p class="cad-note">Base map © OpenStreetMap contributors.</p>
+  </section>
+</div>
+
+<script type="application/json" id="community-arts-data">{{ communityArts | json | safe }}</script>
+<script src="{{ '/assets/vendor/leaflet/leaflet.js' | url }}"></script>
+<script src="{{ '/assets/js/community-arts.js' | url }}?v=20261216a" defer></script>

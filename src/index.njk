@@ -60,7 +60,18 @@ eleventyComputed:
     <p class="cta" style="margin-top:10px"><a class="btn ghost" href="{{ '/books/' | url }}">See the books</a></p>
   </div>
 </section>
+<section class="home-community" aria-labelledby="home-community-h">
+  <div class="home-community-head">
+    <h2 id="home-community-h">Community art organizations in Los Angeles</h2>
+    <a class="home-community-link" href="{{ '/community-arts/' | url }}">View the directory →</a>
+  </div>
+  <div id="home-community-map" class="cad-map home-community-map" role="region" aria-label="Map of community art organizations in Los Angeles"></div>
+  <div class="cad-legend" id="home-community-legend" aria-label="Map legend"></div>
+  <p class="cad-note">Pins show approximate neighborhood locations. Dashed rings mark citywide, countywide or multi-site programs.</p>
+</section>
+<script type="application/json" id="community-arts-data">{{ communityArts | json | safe }}</script>
 <link rel="stylesheet" href="{{ '/assets/vendor/leaflet/leaflet.css' | url }}">
 <script src="{{ '/assets/vendor/leaflet/leaflet.js' | url }}"></script>
 <script src="{{ '/assets/js/map.js' | url }}"></script>
 <script src="{{ '/assets/js/wall.js' | url }}"></script>
+<script src="{{ '/assets/js/community-arts.js' | url }}?v=20261216a" defer></script>
