@@ -445,5 +445,139 @@
       -118.41
     ],
     "ring": "Countywide"
+  },
+  {
+    "id": "innercityarts",
+    "name": "Inner-City Arts",
+    "hood": "Skid Row",
+    "forms": [
+      "visual",
+      "multi"
+    ],
+    "primary": "multi",
+    "desc": "Visual and performing arts for underserved children and teens.",
+    "tags": [
+      "Youth",
+      "Visual arts",
+      "Performing arts"
+    ],
+    "url": "https://inner-cityarts.org/",
+    "ll": [
+      34.037,
+      -118.2429
+    ]
+  },
+  {
+    "id": "angelsgate",
+    "name": "Angels Gate Cultural Center",
+    "hood": "San Pedro",
+    "forms": [
+      "visual",
+      "dance",
+      "music",
+      "multi"
+    ],
+    "primary": "multi",
+    "desc": "Arts center with classes, studios and free monthly workshops.",
+    "tags": [
+      "Arts center",
+      "Classes",
+      "Studios",
+      "Arts education"
+    ],
+    "url": "https://angelsgateart.org/",
+    "ll": [
+      33.7111,
+      -118.2937
+    ]
+  },
+  {
+    "id": "artworxla",
+    "name": "artworxLA",
+    "hood": "Exposition Park",
+    "forms": [
+      "multi"
+    ],
+    "primary": "multi",
+    "desc": "Sequential arts programs for alternative high school students.",
+    "tags": [
+      "Youth",
+      "Alternative education",
+      "Arts education"
+    ],
+    "url": "https://www.artworxla.org/",
+    "ll": [
+      34.0171,
+      -118.2916
+    ]
+  },
+  {
+    "id": "createnow",
+    "name": "Create Now, Inc.",
+    "hood": "South Park",
+    "forms": [
+      "multi",
+      "music",
+      "visual"
+    ],
+    "primary": "multi",
+    "desc": "Free arts programs for youth facing barriers to opportunity.",
+    "tags": [
+      "Youth",
+      "Arts education",
+      "Mentoring",
+      "Free"
+    ],
+    "url": "https://createnow.org/",
+    "ll": [
+      34.0362,
+      -118.2679
+    ]
+  },
+  {
+    "id": "ahjn",
+    "name": "Arts for Healing and Justice Network",
+    "hood": "Countywide",
+    "forms": [
+      "multi"
+    ],
+    "primary": "multi",
+    "desc": "Coordinates arts programs for youth in LA County detention.",
+    "tags": [
+      "Youth",
+      "Network",
+      "Arts education",
+      "Countywide"
+    ],
+    "url": "https://ahjnetwork.org/",
+    "ll": [
+      34.19,
+      -118.36
+    ],
+    "ring": "Countywide"
+  },
+  {
+    "id": "cef",
+    "name": "Center for the Empowerment of Families",
+    "hood": "Countywide",
+    "forms": [
+      "multi",
+      "photo"
+    ],
+    "primary": "multi",
+    "detail": "Mentorship",
+    "desc": "Arts-based, healing-centered mentorship for systems-impacted youth.",
+    "tags": [
+      "Youth",
+      "Mentorship",
+      "Healing-centered",
+      "Countywide"
+    ],
+    "url": "https://www.empoweredfamily.org/",
+    "ll": [
+      33.86,
+      -118.22
+    ],
+    "ring": "Countywide"
   }
 ]
