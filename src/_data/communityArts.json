@@ -512,29 +512,6 @@
     ]
   },
   {
-    "id": "createnow",
-    "name": "Create Now, Inc.",
-    "hood": "South Park",
-    "forms": [
-      "multi",
-      "music",
-      "visual"
-    ],
-    "primary": "multi",
-    "desc": "Free arts programs for youth facing barriers to opportunity.",
-    "tags": [
-      "Youth",
-      "Arts education",
-      "Mentoring",
-      "Free"
-    ],
-    "url": "https://createnow.org/",
-    "ll": [
-      34.0362,
-      -118.2679
-    ]
-  },
-  {
     "id": "ahjn",
     "name": "Arts for Healing and Justice Network",
     "hood": "Countywide",
