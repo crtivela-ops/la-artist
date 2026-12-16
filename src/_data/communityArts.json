@@ -155,27 +155,6 @@
     ]
   },
   {
-    "id": "freearts",
-    "name": "Free Arts LA",
-    "hood": "Citywide",
-    "forms": [
-      "multi"
-    ],
-    "primary": "multi",
-    "desc": "Art workshops for children facing trauma in LA.",
-    "tags": [
-      "Youth",
-      "Art workshops",
-      "Citywide"
-    ],
-    "url": "https://www.freearts.org/",
-    "ll": [
-      34.08,
-      -118.23
-    ],
-    "ring": "Citywide"
-  },
-  {
     "id": "artpractice",
     "name": "Art + Practice",
     "hood": "Leimert Park",
@@ -243,6 +222,27 @@
     ]
   },
   {
+    "id": "lasfotos",
+    "name": "Las Fotos Project",
+    "hood": "Boyle Heights",
+    "forms": [
+      "photo"
+    ],
+    "primary": "photo",
+    "desc": "Free photo mentoring and classes for teen girls and gender-expansive youth.",
+    "tags": [
+      "Youth",
+      "Photography",
+      "Mentoring",
+      "Free"
+    ],
+    "url": "https://www.lasfotosproject.org/",
+    "ll": [
+      34.0525,
+      -118.2206
+    ]
+  },
+  {
     "id": "benfranklin",
     "name": "Benjamin Franklin Branch Library",
     "hood": "Boyle Heights",
@@ -279,24 +279,6 @@
     "ll": [
       34.1395,
       -118.2115
-    ]
-  },
-  {
-    "id": "arroyoseco",
-    "name": "Arroyo Seco Regional Branch Library",
-    "hood": "Highland Park",
-    "forms": [
-      "visual"
-    ],
-    "primary": "visual",
-    "desc": "Highland Park branch that has hosted mural art.",
-    "tags": [
-      "Library"
-    ],
-    "url": "https://www.lapl.org/branches/arroyo-seco",
-    "ll": [
-      34.111,
-      -118.193
     ]
   },
   {
@@ -394,97 +376,6 @@
       34.044,
       -118.24
     ]
-  },
-  {
-    "id": "hollywoodchurch",
-    "name": "Hollywood Church Community Art Galleries",
-    "hood": "Hollywood",
-    "forms": [
-      "visual"
-    ],
-    "primary": "visual",
-    "desc": "Hosted a gallery with Studio 526 artists.",
-    "tags": [
-      "Faith-based",
-      "Exhibitions",
-      "Gallery partnership"
-    ],
-    "url": "https://scc.adventist.org/stories/hollywood-church-partners-with-studio-526-to-host-we-are-the-light-art-gallery/",
-    "ll": [
-      34.1016,
-      -118.3267
-    ]
-  },
-  {
-    "id": "lalgbt",
-    "name": "LA LGBT Center Cultural Arts",
-    "hood": "Hollywood",
-    "forms": [
-      "visual",
-      "theater",
-      "multi"
-    ],
-    "primary": "theater",
-    "desc": "Theater, film, galleries, residencies, youth programs.",
-    "tags": [
-      "Queer-led / LGBTQ+",
-      "Galleries",
-      "Theater",
-      "Film",
-      "Youth"
-    ],
-    "url": "https://lalgbtcenter.org/about/locations/the-advocate-gochis-galleries/",
-    "ll": [
-      34.0925,
-      -118.327
-    ]
-  },
-  {
-    "id": "reachla",
-    "name": "REACH LA",
-    "hood": "Countywide",
-    "forms": [
-      "multi",
-      "theater"
-    ],
-    "primary": "multi",
-    "detail": "Performance",
-    "desc": "Supports emerging performers and visual artists.",
-    "tags": [
-      "Queer-led / LGBTQ+",
-      "Performance",
-      "Visual arts",
-      "Countywide"
-    ],
-    "url": "https://www.reachla.info/",
-    "ll": [
-      34.02,
-      -118.44
-    ],
-    "ring": "Countywide"
-  },
-  {
-    "id": "ebp",
-    "name": "LA County Every Body Plays",
-    "hood": "Countywide",
-    "forms": [
-      "visual",
-      "multi"
-    ],
-    "primary": "multi",
-    "desc": "Free summer program, ages 7–17, at county parks.",
-    "tags": [
-      "Rec & Parks",
-      "Seasonal",
-      "Youth",
-      "Free"
-    ],
-    "url": "https://parks.lacounty.gov/everybody-plays-summer-adventures/",
-    "ll": [
-      34.005,
-      -118.15
-    ],
-    "ring": "Countywide"
   },
   {
     "id": "lacma",
