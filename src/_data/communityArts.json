@@ -262,6 +262,30 @@
     ]
   },
   {
+    "id": "bhac",
+    "name": "Boyle Heights Arts Conservatory (BHAC)",
+    "hood": "Boyle Heights",
+    "forms": [
+      "multi",
+      "music",
+      "visual"
+    ],
+    "primary": "multi",
+    "desc": "Free youth training in film, music, podcasting, murals and radio.",
+    "tags": [
+      "Youth",
+      "Arts & media",
+      "Mentorship",
+      "Paid internships",
+      "Free"
+    ],
+    "url": "https://www.bharts.org/",
+    "ll": [
+      34.045,
+      -118.2039
+    ]
+  },
+  {
     "id": "eaglerock",
     "name": "Eagle Rock Branch Library",
     "hood": "Eagle Rock",
