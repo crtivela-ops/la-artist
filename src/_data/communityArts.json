@@ -176,6 +176,29 @@
     ]
   },
   {
+    "id": "kaos",
+    "name": "KAOS Network",
+    "hood": "Leimert Park",
+    "forms": [
+      "multi",
+      "music"
+    ],
+    "primary": "multi",
+    "detail": "Film",
+    "desc": "Leimert Park arts and media space with hip-hop, film and family workshops.",
+    "tags": [
+      "Youth",
+      "Community",
+      "Hip-hop",
+      "Film"
+    ],
+    "url": "https://www.kaosnetworkz.com/",
+    "ll": [
+      34.0045,
+      -118.3308
+    ]
+  },
+  {
     "id": "octavia",
     "name": "Octavia Lab at Central Library",
     "hood": "Downtown",
@@ -580,5 +603,49 @@
       -118.22
     ],
     "ring": "Countywide"
+  },
+  {
+    "id": "clockshop",
+    "name": "Clockshop",
+    "hood": "Atwater Village",
+    "forms": [
+      "multi",
+      "visual"
+    ],
+    "primary": "multi",
+    "desc": "Atwater Village nonprofit running public art commissions, community workshops, site-specific projects, and youth programming.",
+    "tags": [
+      "Youth",
+      "Public art",
+      "Community workshops",
+      "Tuition-free youth fellowship"
+    ],
+    "url": "https://clockshop.org/",
+    "ll": [
+      34.1072,
+      -118.2532
+    ]
+  },
+  {
+    "id": "826la",
+    "name": "826LA",
+    "hood": "Echo Park",
+    "forms": [
+      "multi"
+    ],
+    "primary": "multi",
+    "detail": "Writing",
+    "desc": "Free writing and tutoring center for youth, part of the 826 National network.",
+    "tags": [
+      "Youth",
+      "Writing",
+      "Education",
+      "Free"
+    ],
+    "url": "https://www.826la.org/",
+    "ll": [
+      34.0773,
+      -118.259
+    ]
   }
 ]
