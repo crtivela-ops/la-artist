@@ -647,5 +647,136 @@
       34.0773,
       -118.259
     ]
+  },
+  {
+    "id": "getty",
+    "name": "Getty Center & Getty Villa",
+    "hood": "Brentwood",
+    "forms": [
+      "visual",
+      "multi"
+    ],
+    "primary": "visual",
+    "desc": "Free admission and free year-round family art programs.",
+    "tags": [
+      "Museum",
+      "Youth",
+      "Families",
+      "Free admission"
+    ],
+    "url": "https://www.getty.edu/",
+    "ll": [
+      34.077,
+      -118.4757
+    ]
+  },
+  {
+    "id": "broad",
+    "name": "The Broad",
+    "hood": "Downtown",
+    "forms": [
+      "visual",
+      "multi"
+    ],
+    "primary": "visual",
+    "desc": "Free admission, free family weekend workshops and school visits.",
+    "tags": [
+      "Museum",
+      "Youth",
+      "Families",
+      "Free admission"
+    ],
+    "url": "https://www.thebroad.org/",
+    "ll": [
+      34.0545,
+      -118.2506
+    ]
+  },
+  {
+    "id": "hammer",
+    "name": "Hammer Museum",
+    "hood": "Westwood",
+    "forms": [
+      "visual",
+      "multi"
+    ],
+    "primary": "visual",
+    "desc": "Free admission and free Saturday Art Lab for all ages.",
+    "tags": [
+      "Museum",
+      "Youth",
+      "Families",
+      "Free admission"
+    ],
+    "url": "https://hammer.ucla.edu/",
+    "ll": [
+      34.0595,
+      -118.4438
+    ]
+  },
+  {
+    "id": "lacmamuseum",
+    "name": "LACMA",
+    "hood": "Mid-Wilshire",
+    "forms": [
+      "visual",
+      "multi"
+    ],
+    "primary": "visual",
+    "desc": "Free every day for LA County kids 17 and under.",
+    "tags": [
+      "Museum",
+      "Youth",
+      "Families",
+      "Free for LA County youth"
+    ],
+    "url": "https://www.lacma.org/",
+    "ll": [
+      34.0637,
+      -118.3589
+    ]
+  },
+  {
+    "id": "academy",
+    "name": "Academy Museum of Motion Pictures",
+    "hood": "Mid-Wilshire",
+    "forms": [
+      "multi",
+      "visual"
+    ],
+    "primary": "multi",
+    "detail": "Film",
+    "desc": "Film museum; free for ages 17 and under, with family workshops.",
+    "tags": [
+      "Museum",
+      "Film",
+      "Youth",
+      "Families"
+    ],
+    "url": "https://www.academymuseum.org/",
+    "ll": [
+      34.0638,
+      -118.3608
+    ]
+  },
+  {
+    "id": "nortonsimon",
+    "name": "Norton Simon Museum",
+    "hood": "Pasadena",
+    "forms": [
+      "visual"
+    ],
+    "primary": "visual",
+    "desc": "Always free for ages 18 and under; free First Fridays.",
+    "tags": [
+      "Museum",
+      "Youth",
+      "Families"
+    ],
+    "url": "https://www.nortonsimon.org/",
+    "ll": [
+      34.1464,
+      -118.1593
+    ]
   }
 ]
