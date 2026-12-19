@@ -40,7 +40,7 @@ eleventyComputed:
   <h2>Where the cards came from</h2>
   <div class="map-head">
     <div class="legend" id="legend" aria-label="ArtCard count legend"></div>
-    <button type="button" class="layer-toggle" id="org-toggle" aria-pressed="true" aria-controls="map" hidden><span class="swatch" aria-hidden="true"></span>Community Arts Orgs (<span id="org-count">{{ communityArts | length }}</span>)</button>
+    <button type="button" class="layer-toggle" id="org-toggle" aria-pressed="true" aria-controls="map" hidden><span class="swatch" aria-hidden="true"></span><span class="layer-toggle-label">Community Arts Orgs (<span id="org-count">{{ communityArts | length }}</span>)</span></button>
   </div>
   <div id="map" class="map" data-prefix="{{ pathPrefix }}" role="region" aria-label="Map of LA County ZIP codes shaded by number of ArtCards, with community art organization pins"></div>
   <div class="legend legend-orgs" id="org-legend" aria-label="Community arts overlay legend" hidden>
