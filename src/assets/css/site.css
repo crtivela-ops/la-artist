@@ -276,3 +276,32 @@ address.agent,.legal address{font-style:normal;background:#fff;border:1px solid 
 .artpage .card-followup{margin:2.8rem 0 0;padding-top:2rem;border-top:1px solid var(--line)}
 .artpage .card-followup .artist-search{margin:0}
 
+
+/* Homepage map: community arts org overlay (second layer above the ZIP map) */
+.map-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:0 0 8px}
+.map-head .legend{margin:0}
+.layer-toggle{display:inline-flex;align-items:center;gap:7px;margin-left:auto;border:1.5px solid #0d9488;background:#0d9488;color:#fff;border-radius:999px;padding:5px 13px 5px 10px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;line-height:1.2}
+.layer-toggle[hidden]{display:none}
+.layer-toggle .swatch{width:14px;height:14px;border-radius:50%;background:#0d9488;border:2px solid #fff;box-shadow:0 0 0 1.5px #fff}
+.layer-toggle[aria-pressed="false"]{background:#fff;color:var(--muted);border-color:#c9c3bb}
+.layer-toggle[aria-pressed="false"] .swatch{background:#fff;box-shadow:0 0 0 1.5px #b8b2aa}
+.layer-toggle:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.legend-orgs{margin:8px 0 0}
+.legend-orgs[hidden]{display:none}
+.legend-orgs .pin-key{width:15px;height:15px;border-radius:50%;background:#0d9488;border:2px solid #fff;box-shadow:0 0 0 1px #0d948855,0 1px 3px #0004}
+.legend-orgs .ring-key{width:18px;height:18px;border-radius:50%;border:2px dashed #0d9488;background:#fff;position:relative}
+.legend-orgs .ring-key::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#0d9488}
+.org-pin{background:none;border:none}
+.opin-dot{display:block;width:18px;height:18px;border-radius:50%;background:#0d9488;border:2.5px solid #fff;box-shadow:0 1px 4px #0007,0 0 0 1px #00000026;transition:transform .15s}
+.opin-ring{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:2.5px dashed #0d9488;background:#fffffff2;position:relative;box-shadow:0 1px 4px #0005}
+.opin-ring b{display:block;width:12px;height:12px;border-radius:50%;background:#0d9488;border:2px solid #fff}
+.opin-ring .opin-label{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#0f5f58;white-space:nowrap;background:#ffffffd9;padding:0 4px;border-radius:3px}
+.org-pin:hover .opin-dot,.org-pin.is-open .opin-dot{transform:scale(1.35)}
+.org-pin:focus-visible{outline:3px solid #f59e0b;outline-offset:2px;border-radius:50%}
+.leaflet-popup.org-pop .leaflet-popup-content-wrapper{border-radius:10px;border-top:4px solid #0d9488;box-shadow:0 4px 16px #0003;padding:0}
+.leaflet-popup.org-pop .leaflet-popup-content{margin:10px 14px 12px;line-height:1.4;min-width:170px}
+.org-pop-kicker{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#0d9488;margin-bottom:2px}
+.org-pop-name{display:block;font-weight:700;font-size:15px;color:var(--ink)}
+.org-pop-hood{display:block;font-size:13px;color:var(--muted);margin:1px 0 7px}
+.org-pop-link{font-size:13.5px;font-weight:600}
+@media(prefers-reduced-motion:reduce){.opin-dot{transition:none}}

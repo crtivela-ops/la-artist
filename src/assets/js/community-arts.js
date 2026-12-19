@@ -1,4 +1,4 @@
-/* Community arts directory (/community-arts/) and the homepage community map.
+/* Community arts directory (/community-arts/).
    Org data comes from src/_data/communityArts.json, embedded as JSON in the page. */
 (function () {
   var dataEl = document.getElementById('community-arts-data');
@@ -49,24 +49,6 @@
   function fit(map, pts){
     if (!pts.length) pts = ORGS.map(function(o){ return o.ll; });
     map.fitBounds(L.latLngBounds(pts).pad(0.12), {animate:false});
-  }
-
-  /* ── Homepage bottom map ── */
-  var homeEl = document.getElementById('home-community-map');
-  if (homeEl) {
-    var homeLegend = document.getElementById('home-community-legend');
-    if (homeLegend) homeLegend.innerHTML = legendHTML();
-    if (!window.L) { homeEl.innerHTML = '<p class="cad-fallback">The map could not load.</p>'; return; }
-    // scrollWheelZoom off so the page keeps scrolling over the map; on touch screens,
-    // one-finger drags scroll the page and two fingers move the map.
-    var hmap = L.map(homeEl, {scrollWheelZoom:false, dragging: !isTouch, touchZoom: true, tap: true});
-    addTiles(hmap);
-    ORGS.forEach(function(o){
-      var m = makeMarker(hmap, o);
-      if (isTouch) m.on('click', function(){ m.openTooltip(); });
-    });
-    fit(hmap, ORGS.map(function(o){ return o.ll; }));
-    return;
   }
 
   /* ── Directory page ── */

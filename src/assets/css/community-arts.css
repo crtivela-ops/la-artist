@@ -1,4 +1,4 @@
-/* ── Community arts directory (/community-arts/) and homepage community map ── */
+/* ── Community arts directory (/community-arts/) ── */
 .cad-living{background:#f6f3f0;border-bottom:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.5}
 .cad-living p{max-width:1200px;margin:0 auto;padding:7px 16px}
 .cad-living a{font-weight:500}
@@ -72,11 +72,3 @@
   .cad-map{height:52vh;min-height:320px}
 }
 @media(prefers-reduced-motion:reduce){.pin-dot,.pin-city,.cad-org{transition:none}}
-
-/* Homepage: community organizations map at the very bottom */
-.home-community{margin:2.4rem 0 0;padding-top:2rem;border-top:1px solid var(--line)}
-.home-community-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin:0 0 12px}
-.home-community h2{margin:0;font-size:1.15rem;font-weight:600;color:var(--ink)}
-.home-community-link{font-size:14px;font-weight:600;text-decoration:none}
-.home-community-map{height:min(60vh,520px);min-height:340px}
-@media(max-width:599px){.home-community-map{height:60vh;min-height:320px}}
