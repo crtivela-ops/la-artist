@@ -1,4 +1,4 @@
-/* Community arts directory (/community-arts/).
+/* Community arts directory (/community-arts/) and the homepage community map.
    Org data comes from src/_data/communityArts.json, embedded as JSON in the page. */
 (function () {
   var dataEl = document.getElementById('community-arts-data');
@@ -27,7 +27,7 @@
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
   }
-  function makeMarker(map, o){
+  function makeMarker(map, o, popup){
     var color = COLORS[o.primary];
     var ring = isRing(o);
     var html = ring
@@ -36,7 +36,17 @@
     var size = ring ? [30, 30] : [18, 18];
     var icon = L.divIcon({className:'pin', html: html, iconSize: size, iconAnchor: [size[0]/2, size[1]/2]});
     var m = L.marker(o.ll, {icon: icon, title: o.name, alt: o.name, keyboard: true, riseOnHover: true}).addTo(map);
-    m.bindTooltip('<b>' + esc(o.name) + '</b><span>' + esc(o.hood) + ' · ' + esc(formsText(o)) + '</span>', {className:'org-tip', direction:'top', offset:[0, ring ? -16 : -10]});
+    if (popup) {
+      // Homepage map: click a pin for a popup with the org name, its neighborhood and a link to its directory card.
+      m.bindPopup(
+        '<b class="home-org-pop-name">' + esc(o.name) + '</b>' +
+        '<span class="home-org-pop-hood">' + esc(o.hood) + '</span>' +
+        '<a class="home-org-pop-link" href="/community-arts/#cad-org-' + encodeURIComponent(o.id) + '">View in directory →</a>',
+        {className:'home-org-pop', offset:[0, ring ? -14 : -8], autoPanPadding:[20, 20]}
+      );
+    } else {
+      m.bindTooltip('<b>' + esc(o.name) + '</b><span>' + esc(o.hood) + ' · ' + esc(formsText(o)) + '</span>', {className:'org-tip', direction:'top', offset:[0, ring ? -16 : -10]});
+    }
     return m;
   }
   function legendHTML(){
@@ -49,6 +59,23 @@
   function fit(map, pts){
     if (!pts.length) pts = ORGS.map(function(o){ return o.ll; });
     map.fitBounds(L.latLngBounds(pts).pad(0.12), {animate:false});
+  }
+
+  /* ── Homepage: community arts organizations map, directly below the ArtCard ZIP map ── */
+  var homeEl = document.getElementById('home-community-map');
+  if (homeEl) {
+    var homeLegend = document.getElementById('home-community-legend');
+    if (homeLegend) homeLegend.innerHTML = legendHTML();
+    if (!window.L) { homeEl.innerHTML = '<p class="cad-fallback">The map could not load.</p>'; return; }
+    // scrollWheelZoom off so the page keeps scrolling over the map; on touch screens,
+    // one-finger drags scroll the page and two fingers move the map.
+    var hmap = L.map(homeEl, {scrollWheelZoom:false, dragging: !isTouch, touchZoom: true, tap: true});
+    addTiles(hmap);
+    ORGS.forEach(function(o){
+      makeMarker(hmap, o, true);
+    });
+    fit(hmap, ORGS.map(function(o){ return o.ll; }));
+    return;
   }
 
   /* ── Directory page ── */

@@ -1,4 +1,4 @@
-/* ── Community arts directory (/community-arts/) ── */
+/* ── Community arts directory (/community-arts/) and homepage community map ── */
 .cad-living{background:#f6f3f0;border-bottom:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.5}
 .cad-living p{max-width:1200px;margin:0 auto;padding:7px 16px}
 .cad-living a{font-weight:500}
@@ -72,3 +72,18 @@
   .cad-map{height:52vh;min-height:320px}
 }
 @media(prefers-reduced-motion:reduce){.pin-dot,.pin-city,.cad-org{transition:none}}
+
+/* Homepage: community arts organizations section directly below the ArtCard ZIP map */
+.home-community{margin:2.6rem 0 0;padding-top:2rem;border-top:1px solid var(--line)}
+.home-community-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin:0 0 14px}
+.home-community-intro{flex:1 1 420px;min-width:0}
+.home-community-sub{margin:6px 0 0;max-width:62ch;color:var(--muted);font-size:15px;line-height:1.5}
+.home-community h2{margin:0;font-size:1.3rem;font-weight:600;line-height:1.3;color:var(--ink)}
+.home-community-link{font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+/* Pin popup on the homepage community arts map */
+.leaflet-popup.home-org-pop .leaflet-popup-content{margin:10px 14px 11px;line-height:1.4;min-width:160px}
+.home-org-pop-name{display:block;font-size:15px;color:var(--ink)}
+.home-org-pop-hood{display:block;font-size:13px;color:var(--muted);margin:1px 0 6px}
+.home-org-pop-link{font-size:13.5px;font-weight:600}
+.home-community-map{height:min(60vh,520px);min-height:340px}
+@media(max-width:599px){.home-community-map{height:60vh;min-height:320px}}

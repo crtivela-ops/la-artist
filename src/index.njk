@@ -38,16 +38,21 @@ eleventyComputed:
 
 <section class="mapwrap">
   <h2>Where the cards came from</h2>
-  <div class="map-head">
-    <div class="legend" id="legend" aria-label="ArtCard count legend"></div>
-    <button type="button" class="layer-toggle" id="org-toggle" aria-pressed="true" aria-controls="map" hidden><span class="swatch" aria-hidden="true"></span><span class="layer-toggle-label">Community Arts Orgs (<span id="org-count">{{ communityArts | length }}</span>)</span></button>
+  <div id="map" class="map" data-prefix="{{ pathPrefix }}" role="region" aria-label="Map of LA County ZIP codes shaded by number of ArtCards"></div>
+  <p class="note">Darker ZIP codes sent in more cards. Tap a ZIP to see its cards. <a href="{{ '/map/' | url }}">Full-screen map</a></p>
+</section>
+
+<section class="home-community" aria-labelledby="home-community-h">
+  <div class="home-community-head">
+    <div class="home-community-intro">
+      <h2 id="home-community-h">Community arts orgs support arts and culture in Los Angeles</h2>
+      <p class="home-community-sub">Explore {{ communityArts | length }} community arts organizations across LA, from neighborhood arts centers to major museums, many with free programs for youth and families.</p>
+    </div>
+    <a class="home-community-link" href="{{ '/community-arts/' | url }}">Browse all {{ communityArts | length }} in the directory →</a>
   </div>
-  <div id="map" class="map" data-prefix="{{ pathPrefix }}" role="region" aria-label="Map of LA County ZIP codes shaded by number of ArtCards, with community art organization pins"></div>
-  <div class="legend legend-orgs" id="org-legend" aria-label="Community arts overlay legend" hidden>
-    <span><i class="pin-key"></i>Community arts organization</span>
-    <span><i class="ring-key"></i>Citywide, countywide or multiple sites</span>
-  </div>
-  <p class="note">Darker ZIP codes sent in more cards. Tap a ZIP to see its cards. Tap a teal pin to see the organization. <a href="{{ '/map/' | url }}">Full-screen map</a></p>
+  <div id="home-community-map" class="cad-map home-community-map" role="region" aria-label="Map of community arts organizations in Los Angeles"></div>
+  <div class="cad-legend" id="home-community-legend" aria-label="Map legend"></div>
+  <p class="cad-note">Pins show approximate neighborhood locations. Tap a pin to see the organization and open it in the directory. Dashed rings mark citywide, countywide or multi-site programs.</p>
 </section>
 
 <section>
@@ -73,3 +78,4 @@ eleventyComputed:
 <script src="{{ '/assets/vendor/leaflet/leaflet.js' | url }}"></script>
 <script src="{{ '/assets/js/map.js' | url }}"></script>
 <script src="{{ '/assets/js/wall.js' | url }}"></script>
+<script src="{{ '/assets/js/community-arts.js' | url }}?v=20261220a" defer></script>
